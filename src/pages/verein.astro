@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { club, downloads } from "../data/site";
+import gutshof from "../assets/photos/gutshof-weiher.jpg";
+---
+<Base title="Reitverein in Aachen: Verein & Mitgliedschaft" description="Der Reitverein Gut Hanbruch e.V. ist ein gemeinnütziger Traditionsverein im Aachener Süden, gegründet 1969. Mitgliedschaft, Aktivitäten, Satzung und Beiträge.">
+  <PageHead
+    title={"Traditions\u00ADverein im Aachener Süden"}
+    lead="Der Reitverein Gut Hanbruch e.V. ist ein gemeinnütziger Verein. Unser Ziel ist die Förderung des Reitsports und damit verbunden besonders die Förderung der Jugend. Auf Gut Hanbruch finden Kinder, Jugendliche und Erwachsene ein Stück Natur und Heimat."
+    photo={gutshof}
+    alt="Das historische Gutshaus von Gut Hanbruch spiegelt sich im Weiher"
+  >
+    <Fragment slot="actions">
+      <a class="act" href={downloads.antrag} download>Mitgliedsantrag <Icon name="download" /></a>
+      <a class="tag" href={downloads.satzung} download><Icon name="download" /> Satzung (PDF)</a>
+    </Fragment>
+  </PageHead>
+
+  <section class="wrap section split" aria-labelledby="steckbrief-title">
+    <div class="prose">
+      <h2 id="steckbrief-title" class="block-title">Steckbrief</h2>
+      <p>Die Förderung des Reitsports und der Jugend ist in unserer <a href={downloads.satzung}>Satzung</a> verankert. Das spiegelt sich auch in unseren Angeboten und Kooperationen wider.</p>
+    </div>
+    <dl class="plate facts steckbrief">
+      <dt>Gegründet</dt><dd>1969, auf Gut Hanbruch ansässig seit 1975</dd>
+      <dt>Schulbetrieb</dt><dd><a href="/unterricht">Unterricht im Reiten und Voltigieren</a> auf aktuell acht vereinseigenen Schulpferden</dd>
+      <dt>Pferdepension</dt><dd><a href="/pension">Vermietung von insgesamt rund 30 großen Boxen</a>, überwiegend Fensterboxen, mit Rundumversorgung</dd>
+    </dl>
+  </section>
+
+  <section class="wrap section" id="mitgliedschaft" aria-labelledby="mitglied-title">
+    <h2 id="mitglied-title" class="block-title">Mitgliedschaft</h2>
+    <p class="prose lead">Den Mitgliedern des Vereins steht die Reitanlage für den Pferdesport zur Verfügung. Wer kein eigenes Pferd hat, kann die vereinseigenen Pferde nutzen, wobei hierzu aus Versicherungsgründen die Teilnahme am Unterricht Voraussetzung ist. Neben dem Reit- und Voltigierunterricht bieten wir regelmäßig verschiedene Aktivitäten mit und ohne Pferd an.</p>
+    <div class="plate-row" style="margin-top: 2rem">
+      <article class="plate">
+        <h3>Mit Pferd</h3>
+        <ul class="list">
+          <li>Einzelausbildung von Pferd und Reiter</li>
+          <li>Lehrgänge, z. B. Ferienlehrgänge, Dressurlehrgang, Longieren, Umgang mit dem Pferd</li>
+          <li>Ausritte in den Aachener Stadtwald</li>
+          <li>Pferde-Rallyes</li>
+          <li>Turniere</li>
+          <li>Mithilfe bei der Schulpferdepflege</li>
+        </ul>
+      </article>
+      <article class="plate">
+        <h3>Ohne Pferd</h3>
+        <ul class="list">
+          <li>Hoffeste und Vereinsgrillen</li>
+          <li>Vorträge, Lehrgänge</li>
+          <li>Mitarbeit zum Erhalt der Anlage</li>
+          <li>Mitgliederversammlungen</li>
+          <li>Einstaller- und Schulpferdereiter-Treffen</li>
+        </ul>
+      </article>
+      <article class="plate">
+        <h3>Mitglied werden</h3>
+        <p>Schicken Sie uns das ausgefüllte Antragsformular einfach per Post oder E-Mail zu oder geben Sie es persönlich bei uns ab. Bitte beachten Sie auch die Informationen für Neumitglieder auf den Seiten 5 und 6.</p>
+        <p class="fineprint">{club.name}<br />{club.street}, {club.city}<br /><a href={`mailto:${club.mail}`}>{club.mail}</a></p>
+        <div><a class="act" href={downloads.antrag} download>Mitgliedsantrag <Icon name="download" /></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="beitraege-title">
+    <div class="split">
+      <div class="prose">
+        <h2 id="beitraege-title" class="block-title">Beiträge</h2>
+        <p><strong>Kündigungsfristen:</strong> Die Mitgliedschaft verlängert sich automatisch, sofern nicht mindestens 6 Wochen vor Jahresende eine schriftliche Kündigung erfolgt. Die Probemitgliedschaft geht automatisch in die Jahresmitgliedschaft über, sofern keine schriftliche Kündigung vor Ende der Probemitgliedschaft eingeht.</p>
+      </div>
+      <div class="plate table-scroll">
+        <table class="prices">
+          <caption class="visually-hidden">Mitgliedsbeiträge</caption>
+          <thead>
+            <tr><th scope="col">Vereinsmitgliedschaft</th><th scope="col" class="num">A</th><th scope="col" class="num">B</th><th scope="col" class="num">C</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Jahresmitgliedschaft</th><td class="num" data-label="A">130,00 €</td><td class="num" data-label="B">70,00 €</td><td class="num" data-label="C">35,00 €</td></tr>
+            <tr><th scope="row">3-monatige Probemitgliedschaft</th><td class="num" data-label="A">32,50 €</td><td class="num" data-label="B">17,50 €</td><td class="num" data-label="C">–</td></tr>
+            <tr><th scope="row">Familienmitgliedschaft</th><td class="num" colspan="3">195,00 €</td></tr>
+          </tbody>
+        </table>
+        <p class="fineprint">
+          <strong>A-Mitglied:</strong> Erwachsene ab 18 Jahre, soweit nicht B-Mitglied.<br />
+          <strong>B-Mitglied:</strong> Ehepartner von A-Mitgliedern, Jugendliche bis 18 Jahre, Schüler und Studenten bis 25 Jahre.<br />
+          <strong>C-Mitglied:</strong> Kinder bis 18 Jahre von A-Mitgliedern, Geschwister bis 18 Jahre von B-Mitgliedern.<br />
+          <strong>Familienmitgliedschaft:</strong> mindestens zwei Erwachsene mit einem Kind.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .steckbrief {
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem 1.25rem;
+  }
+
+  @media (max-width: 560px) {
+    .steckbrief {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+    }
+
+    .steckbrief dd {
+      margin-bottom: 0.8rem;
+    }
+  }
+</style>

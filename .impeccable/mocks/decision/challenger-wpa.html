@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Plakat</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2e7d83;--pine:#1f4d36;--mid:#3f7a3e;--ochre:#d49a2a;--brick:#a5452c;--stock:#eae2cf;--ink:#16201b}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--stock);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",sans-serif}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:18px;padding:20px 56px;color:var(--stock)}
+header img{height:56px}
+nav{margin-left:auto;display:flex;gap:26px;font:700 18px "Barlow Condensed";text-transform:uppercase;letter-spacing:.06em}
+svg{position:absolute;inset:0 0 auto 0;width:1440px;height:700px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:200px;background:var(--ink);color:var(--stock);display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:center;padding:0 56px;gap:30px}
+h1{font:800 64px/.95 "Barlow Condensed";text-transform:uppercase}
+h1 span{color:var(--ochre)}
+.offer{border-left:3px solid var(--ochre);padding-left:18px}
+.offer b{display:block;font:800 30px "Barlow Condensed";text-transform:uppercase}
+</style></head><body>
+<header><img src="../../../public/logo.png" alt=""><nav><span>Unterricht</span><span>Pension</span><span>Verein</span><span>Aktuelles</span></nav></header>
+<svg viewBox="0 0 1440 700" preserveAspectRatio="none">
+<rect width="1440" height="700" fill="#2e7d83"/>
+<circle cx="1120" cy="170" r="70" fill="#eae2cf"/>
+<path d="M0 330 C200 260 380 300 560 250 S900 210 1100 270 1440 240 1440 240 V700 H0Z" fill="#1f4d36"/>
+<path d="M0 430 C260 380 520 420 760 380 S1200 400 1440 360 V700 H0Z" fill="#3f7a3e"/>
+<rect x="430" y="300" width="560" height="170" fill="#a5452c"/><path d="M410 305 L710 200 L1010 305Z" fill="#6e2a1c"/>
+<rect x="520" y="370" width="60" height="100" fill="#1f4d36"/><rect x="660" y="360" width="90" height="110" fill="#1f4d36"/><rect x="820" y="370" width="60" height="100" fill="#1f4d36"/>
+<path d="M0 520 C300 480 600 520 900 500 S1300 520 1440 500 V700 H0Z" fill="#d49a2a"/>
+<path d="M0 600 C400 560 800 620 1440 580 V700 H0Z" fill="#2e7d83" opacity=".85"/>
+</svg>
+<div class="bar"><h1>Reiten lernen<br>im <span>Aachener Süden</span></h1>
+<div class="offer"><b>Ponyclub</b>ab 4 Jahre, samstags</div>
+<div class="offer"><b>Unterricht</b>Reiten &amp; Voltigieren</div>
+<div class="offer"><b>Pension</b>rund 30 Boxen</div></div>
+</body></html>

@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import NoteList from "../../components/NoteList.astro";
+
+const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const years = [...new Set(news.map((n) => n.data.date.getFullYear()))];
+---
+<Base title="Aktuelles" description="Stalltafel des RV Gut Hanbruch: Termine, Kurse, Hoffest und Neuigkeiten aus dem Verein.">
+  <PageHead title="Stalltafel" lead="Aktuelles, Termine und Neuigkeiten aus dem Verein. Kurse für Kinder und Erwachsene buchen Sie im Online-Reitbuch." />
+  <section class="wrap">
+    {years.map((year) => (
+      <div class="plate year">
+        <h2>{year}</h2>
+        <NoteList notes={news.filter((n) => n.data.date.getFullYear() === year)} />
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .year {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 2rem;
+  }
+
+  .year + .year {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .year {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

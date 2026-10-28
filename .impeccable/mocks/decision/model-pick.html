@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Viereck</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#c79a5b;--sand2:#b5874a;--board:#f6f6f2;--ink:#151515;--yellow:#f2c200}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--board);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",sans-serif}
+header{display:flex;align-items:center;gap:20px;padding:20px 56px;height:96px}
+header img{height:56px}
+header b{font:800 22px "Barlow Condensed";text-transform:uppercase}
+.cta{margin-left:auto;background:var(--yellow);font:700 18px "Barlow Condensed";text-transform:uppercase;padding:10px 18px;border-radius:4px}
+.arena{position:relative;margin:0 56px;height:760px;background:radial-gradient(circle at 30% 40%,#d0a666 0,transparent 60%),var(--sand);border:14px solid var(--board);outline:2px solid #ddd;display:grid;grid-template-columns:1.1fr 1fr;padding:70px 90px;gap:60px}
+.track{position:absolute;inset:34px;border:2px dashed rgba(255,255,255,.55);border-radius:2px;pointer-events:none}
+.mark{position:absolute;width:56px;height:56px;background:var(--board);display:grid;place-items:center;font:800 30px "Barlow Condensed";border:2px solid var(--ink);border-radius:4px}
+.mark small{position:absolute;top:60px;white-space:nowrap;font:600 15px "Barlow Condensed";text-transform:uppercase;letter-spacing:.08em}
+h1{font:800 112px/.88 "Barlow Condensed";text-transform:uppercase;color:var(--ink)}
+.copy p{font-size:20px;max-width:30ch;margin-top:22px}
+.photo{border:10px solid var(--board);height:560px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+</style></head><body>
+<header><img src="../../../public/logo.png" alt=""><b>Reitverein Gut Hanbruch e.V.</b><span class="cta">Online-Reitbuch</span></header>
+<div class="arena"><div class="track"></div>
+<span class="mark" style="left:-42px;top:300px">A<small style="left:66px;top:14px">Start</small></span>
+<span class="mark" style="left:20%;top:-42px">K<small>Ponyclub</small></span>
+<span class="mark" style="left:48%;top:-42px">E<small>Unterricht</small></span>
+<span class="mark" style="left:76%;top:-42px">H<small>Voltigieren</small></span>
+<span class="mark" style="right:-42px;top:300px">C<small style="right:66px;top:14px">Kontakt</small></span>
+<span class="mark" style="left:20%;bottom:-42px">F<small style="top:-24px">Unterstützen</small></span>
+<span class="mark" style="left:48%;bottom:-42px">B<small style="top:-24px">Verein</small></span>
+<span class="mark" style="left:76%;bottom:-42px">M<small style="top:-24px">Pension</small></span>
+<div class="copy"><h1>20 × 60 m<br>Platz für<br>alle.</h1><p>Reitschule und Pensionsstall im Aachener Süden. Gemeinnützig seit 1969.</p></div>
+<div class="photo"><img src="../../../src/assets/photos/dressur.jpg" alt=""></div>
+</div></body></html>

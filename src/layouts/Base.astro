@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { club } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = `${club.name}: ${club.tagline}. Reitunterricht, Voltigieren, Ponyclub und Pferdepension auf Gut Hanbruch.` } = Astro.props;
+const fullTitle = title ? `${title} | ${club.short} e.V.` : `${club.name} | ${club.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og-image.jpg", Astro.site);
+const isHome = Astro.url.pathname === "/";
+
+// Club details for search engines (schema.org), only on the start page
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": ["SportsClub", "SportsOrganization"],
+  name: club.name,
+  alternateName: `${club.short} e.V.`,
+  description: `Gemeinnütziger Reitverein in Aachen: ${club.tagline}. Reitunterricht, Voltigieren, Ponyclub und Pferdepension.`,
+  url: Astro.site?.toString(),
+  logo: new URL("/logo.png", Astro.site).toString(),
+  image: ogImage.toString(),
+  telephone: club.phone.label,
+  email: club.mail,
+  foundingDate: "1969",
+  sport: ["Reiten", "Voltigieren"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: club.street,
+    postalCode: club.city.split(" ")[0],
+    addressLocality: club.city.split(" ").slice(1).join(" "),
+    addressCountry: "DE",
+  },
+  sameAs: [club.instagram],
+};
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1d3a2b" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={club.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo des Reitvereins Gut Hanbruch neben dem Gutshof am Weiher" />
+    <meta property="og:locale" content="de_DE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-27T08:59:48.000Z",
+  "title": "Design System: Reitverein Gut Hanbruch e.V.",
+  "extensions": {
+    "colorMeta": {
+      "door": {
+        "role": "neutral",
+        "displayName": "Box-Door Green",
+        "canonical": "#1d3a2b",
+        "tonalRamp": [
+          "#070d0a",
+          "#182a20",
+          "#2c493a",
+          "#4b6958",
+          "#6c8b79",
+          "#8eae9b",
+          "#bacfc3",
+          "#e8f1ec"
+        ]
+      },
+      "door-2": {
+        "role": "neutral",
+        "displayName": "Lit Door Panel",
+        "canonical": "#244634",
+        "tonalRamp": [
+          "#070d09",
+          "#162a1f",
+          "#284a38",
+          "#476a57",
+          "#688c77",
+          "#8aaf9a",
+          "#b8d0c1",
+          "#e8f1eb"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame Green",
+        "canonical": "#10251a",
+        "tonalRamp": [
+          "#080c0a",
+          "#1b2921",
+          "#32483b",
+          "#51685a",
+          "#71897b",
+          "#93ac9d",
+          "#bdcec4",
+          "#eaf0ec"
+        ]
+      },
+      "frame-2": {
+        "role": "neutral",
+        "displayName": "Frame Shadow Green",
+        "canonical": "#163021",
+        "tonalRamp": [
+          "#080d09",
+          "#192920",
+          "#2e4939",
+          "#4d6957",
+          "#6e8a78",
+          "#90ae9a",
+          "#bbcfc2",
+          "#e9f1ec"
+        ]
+      },
+      "zinc": {
+        "role": "neutral",
+        "displayName": "Galvanized Zinc",
+        "canonical": "#c3c9c8",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232625",
+          "#3e4342",
+          "#5d6262",
+          "#7e8483",
+          "#a1a6a5",
+          "#c6cac9",
+          "#edefee"
+        ]
+      },
+      "enamel": {
+        "role": "neutral",
+        "displayName": "Enamel White",
+        "canonical": "#f4f5f1",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252523",
+          "#42423f",
+          "#61625e",
+          "#82837f",
+          "#a4a5a2",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
+      },
+      "enamel-2": {
+        "role": "neutral",
+        "displayName": "Worn Enamel",
+        "canonical": "#e6e9e3",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242623",
+          "#41433e",
+          "#60625d",
+          "#81837e",
+          "#a3a6a0",
+          "#c8cac6",
+          "#eeefed"
+        ]
+      },
+      "plate-rule": {
+        "role": "neutral",
+        "displayName": "Plate Rule",
+        "canonical": "#cfd4cd",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232622",
+          "#3f433e",
+          "#5e635d",
+          "#7f847d",
+          "#a2a7a0",
+          "#c7cac6",
+          "#eeefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#121614",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232624",
+          "#3f4341",
+          "#5e6360",
+          "#7e8481",
+          "#a1a6a4",
+          "#c6cac8",
+          "#edefee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4a5650",
+        "tonalRamp": [
+          "#090c0b",
+          "#202723",
+          "#3a453f",
+          "#58655e",
+          "#79867f",
+          "#9ba9a2",
+          "#c3ccc7",
+          "#ecefee"
+        ]
+      },
+      "moss": {
+        "role": "neutral",
+        "displayName": "Moss",
+        "canonical": "#a9bcae",
+        "tonalRamp": [
+          "#090c0a",
+          "#1e2821",
+          "#36473b",
+          "#55665a",
+          "#76887b",
+          "#98ab9d",
+          "#c0cdc4",
+          "#ebf0ec"
+        ]
+      },
+      "rule-on-door": {
+        "role": "neutral",
+        "displayName": "Painted Rule",
+        "canonical": "#3f5f4c",
+        "tonalRamp": [
+          "#070d09",
+          "#172a1f",
+          "#2b4a38",
+          "#4a6a56",
+          "#6a8c77",
+          "#8caf99",
+          "#b9d0c1",
+          "#e8f1eb"
+        ]
+      },
+      "plank-seam": {
+        "role": "neutral",
+        "displayName": "Plank Seam",
+        "canonical": "rgb(0 0 0 / 0.18)",
+        "tonalRamp": [
+          "rgb(0 0 0 / 0.9)",
+          "rgb(0 0 0 / 0.7)",
+          "rgb(0 0 0 / 0.5)",
+          "rgb(0 0 0 / 0.35)",
+          "rgb(0 0 0 / 0.25)",
+          "rgb(0 0 0 / 0.18)",
+          "rgb(0 0 0 / 0.1)",
+          "rgb(0 0 0 / 0.05)"
+        ]
+      },
+      "lift-shadow": {
+        "role": "neutral",
+        "displayName": "Lift Shadow",
+        "canonical": "rgb(0 0 0 / 0.8)",
+        "tonalRamp": [
+          "rgb(0 0 0 / 0.95)",
+          "rgb(0 0 0 / 0.8)",
+          "rgb(0 0 0 / 0.7)",
+          "rgb(0 0 0 / 0.55)",
+          "rgb(0 0 0 / 0.4)",
+          "rgb(0 0 0 / 0.25)",
+          "rgb(0 0 0 / 0.12)",
+          "rgb(0 0 0 / 0.05)"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Club Yellow",
+        "canonical": "#f2c200",
+        "tonalRamp": [
+          "#120a00",
+          "#391f00",
+          "#643700",
+          "#865800",
+          "#a97b00",
+          "#cd9e00",
+          "#e5c670",
+          "#f9eecf"
+        ]
+      },
+      "yellow-hover": {
+        "role": "primary",
+        "displayName": "Bright Club Yellow",
+        "canonical": "#ffd633",
+        "tonalRamp": [
+          "#110a00",
+          "#372000",
+          "#603a00",
+          "#825b00",
+          "#a57d00",
+          "#c9a100",
+          "#e1c870",
+          "#f8efcf"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Sign Display",
+        "purpose": "Page titles; uppercase Barlow Condensed 800, balanced wrap."
+      },
+      "headline": {
+        "displayName": "Section Sign",
+        "purpose": "Section titles (h2)."
+      },
+      "title": {
+        "displayName": "Plate Title",
+        "purpose": "Plate titles (h3); door titles scale with the plate container (clamp(1.2rem, 9cqi, 2.1rem))."
+      },
+      "body": {
+        "displayName": "Reading",
+        "purpose": "Running text, tabular numerals by default, prose max 66ch."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intros in page heads and sections."
+      },
+      "label": {
+        "displayName": "Stamped Label",
+        "purpose": "Fact-row terms, table headers, notice meta; uppercase, tracked 0.06 to 0.08em."
+      },
+      "sign-action": {
+        "displayName": "Sign Action",
+        "purpose": "Labels of actions, sign tags and underlined text-link actions."
+      },
+      "display-home": {
+        "displayName": "Home Display",
+        "purpose": "Home headline, clamp 3.25 to 6rem, line-height 0.88."
+      },
+      "display-post": {
+        "displayName": "Notice Display",
+        "purpose": "Stalltafel post titles, clamp 2.75 to 5rem, max 18ch."
+      },
+      "headline-prose": {
+        "displayName": "Prose Headline",
+        "purpose": "h2 inside running prose, clamp 2 to 2.75rem."
+      },
+      "menu-link": {
+        "displayName": "Menu Link",
+        "purpose": "Links in the open mobile menu panel."
+      },
+      "numeral": {
+        "displayName": "Tally Numeral",
+        "purpose": "Big sign figures on the tally plate."
+      },
+      "numeral-compact": {
+        "displayName": "Tally Numeral (compact)",
+        "purpose": "Tally figures below 760px."
+      },
+      "subhead": {
+        "displayName": "Post Subhead",
+        "purpose": "h2 inside notice post bodies."
+      },
+      "note-title": {
+        "displayName": "Note Title",
+        "purpose": "Headlines in the Stalltafel notice list."
+      },
+      "note-title-compact": {
+        "displayName": "Note Title (compact)",
+        "purpose": "Notice headlines below 760px."
+      },
+      "figure": {
+        "displayName": "Sign Figure",
+        "purpose": "Copyable sign-lettered values (IBAN) and legal-page subheads."
+      },
+      "switch": {
+        "displayName": "Switch Option",
+        "purpose": "Options of the segmented audience switch (1.15rem below 760px)."
+      },
+      "body-post": {
+        "displayName": "Post Reading",
+        "purpose": "Notice post body text."
+      },
+      "body-door": {
+        "displayName": "Door Facts",
+        "purpose": "Fact values on door plates once the plate is 21rem wide (0.95rem when narrow)."
+      },
+      "small": {
+        "displayName": "Small Print",
+        "purpose": "Fine print, status lines, teasers on small screens."
+      },
+      "tagline": {
+        "displayName": "Tagline",
+        "purpose": "Header tagline under the club name."
+      },
+      "label-sm": {
+        "displayName": "Door Label",
+        "purpose": "Fact terms on door plates."
+      },
+      "label-meta": {
+        "displayName": "Meta Label",
+        "purpose": "Tally terms and inline labels of stacked price rows."
+      },
+      "legend": {
+        "displayName": "Legend",
+        "purpose": "Form legends and photo-strip captions, tracked up to 0.12em."
+      },
+      "meta-lg": {
+        "displayName": "Post Meta",
+        "purpose": "Date and topic line on notice posts."
+      },
+      "sign-link": {
+        "displayName": "Sign Link",
+        "purpose": "Underlined text-link actions (Alle Aushänge), skip link."
+      },
+      "sign-link-sm": {
+        "displayName": "Door Link",
+        "purpose": "Ansehen link in door plates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "enamel-rim",
+        "value": "inset 0 0 0 3px var(--enamel), inset 0 0 0 5px var(--ink)",
+        "purpose": "Double rim of every plate (door plates: 2px/4px)."
+      },
+      {
+        "name": "plate-mount",
+        "value": "0 2px 0 rgb(0 0 0 / 0.25), 0 18px 30px -18px rgb(0 0 0 / 0.55)",
+        "purpose": "Plates mounted on the green ground."
+      },
+      {
+        "name": "door-hang",
+        "value": "0 1px 0 rgb(255 255 255 / 0.05), 0 20px 30px -22px rgb(0 0 0 / 0.7)",
+        "purpose": "Door cards in the aisle."
+      },
+      {
+        "name": "door-plate-mount",
+        "value": "inset 0 0 0 2px var(--enamel), inset 0 0 0 4px var(--ink), 0 2px 0 rgb(0 0 0 / 0.3)",
+        "purpose": "Rimmed plate inside each door."
+      },
+      {
+        "name": "door-step-forward",
+        "value": "0 0 0 2px var(--enamel), 0 26px 36px -20px rgb(0 0 0 / 0.8)",
+        "purpose": "Door matching the selected audience; paired with translate 0 -6px. State only."
+      },
+      {
+        "name": "action-lift",
+        "value": "0 1px 0 rgb(0 0 0 / 0.25), 0 6px 16px -8px rgb(0 0 0 / 0.5)",
+        "purpose": "Yellow action buttons only."
+      },
+      {
+        "name": "menu-drop",
+        "value": "0 24px 40px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Open mobile menu panel."
+      },
+      {
+        "name": "thumb-hairline",
+        "value": "inset 0 0 0 1px #cfd4cd",
+        "purpose": "Notice cover thumbnails on enamel."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All mechanical movement: door reorder and step-forward, door dim, photo push, arrow nudges, action lift."
+      },
+      {
+        "name": "door-reorder",
+        "value": "FLIP translate, 650ms, 25ms stagger, var(--ease-out)",
+        "purpose": "Doors slide to their new CSS order when the audience filter changes; skipped under reduced motion."
+      },
+      {
+        "name": "door-state",
+        "value": "opacity, filter, translate, box-shadow 0.5s var(--ease-out)",
+        "purpose": "Matching doors rise 6px; others fade to 0.38 opacity, saturate(0.3) and hide their Buchen tag."
+      },
+      {
+        "name": "photo-push",
+        "value": "transform 0.9s var(--ease-out)",
+        "purpose": "Door photo scales to 1.04 on hover/focus (notice thumbnails 0.6s)."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "gap / transform 0.3s var(--ease-out)",
+        "purpose": "Ansehen arrow gap widens; notice arrow moves 4px."
+      },
+      {
+        "name": "state-color",
+        "value": "0.2s",
+        "purpose": "Background, border and colour changes on tags, actions, rows."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "door-plate-wide (container)",
+        "value": "21rem"
+      },
+      {
+        "name": "price-stack",
+        "value": "600px"
+      },
+      {
+        "name": "aisle-scroll",
+        "value": "759px"
+      },
+      {
+        "name": "split-stack",
+        "value": "900px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "1180px"
+      }
+    ],
+    "materials": [
+      {
+        "name": "door-planks",
+        "value": "linear-gradient(90deg, transparent 0 calc(100% - 2px), rgb(0 0 0 / 0.18) calc(100% - 2px)) 3.25rem tile",
+        "purpose": "Plank seams on the lower door body (plank-seam)."
+      }
+    ],
+    "imagery": {
+      "stance": "Club's own candid documentary photography in plain frame-green frames; nothing laid over photos.",
+      "aiGenerated": [
+        {
+          "file": "src/assets/photos/ferienkurse.jpg",
+          "note": "AI-generated (codex-image) stand-in, prompt and provenance embedded in JPEG metadata."
+        },
+        {
+          "file": "src/assets/photos/voltigieren.jpg",
+          "note": "AI-generated (codex-image) stand-in, prompt and provenance embedded in JPEG metadata."
+        }
+      ],
+      "covers": "Stalltafel notices carry a cover (src/content/news/covers): 3:2 thumbnail in lists, framed cover on the post page."
+    }
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-act",
+      "description": "The only yellow thing: booking, applying, donating.",
+      "html": "<a class=\"ds-act\" href=\"#\">Reitbuch <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg></a>",
+      "css": ".ds-act{display:inline-flex;align-items:center;gap:.55em;font:700 1.15rem/1 var(--font-sign,\"Barlow Condensed\",sans-serif);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:.85em 1.2em .8em;background:#f2c200;color:#121614;border-radius:4px;box-shadow:0 1px 0 rgb(0 0 0/.25),0 6px 16px -8px rgb(0 0 0/.5);transition:background-color .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-act svg{width:1.1em;height:1.1em}.ds-act:hover{background:#ffd633;transform:translateY(-1px)}.ds-act:active{transform:none}.ds-act:focus-visible{outline:3px solid #f2c200;outline-offset:3px}"
+    },
+    {
+      "name": "Sign Tag",
+      "kind": "button",
+      "refersTo": "tag",
+      "description": "Secondary actions and navigation on the green ground.",
+      "html": "<div class=\"ds-ground\"><a class=\"ds-tag\" href=\"#\">Verein</a> <a class=\"ds-tag ds-tag-current\" href=\"#\" aria-current=\"page\">Pension</a></div>",
+      "css": ".ds-ground{background:#1d3a2b;padding:16px;display:flex;gap:6px}.ds-tag{display:inline-flex;align-items:center;gap:.5em;font:600 1.05rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:.7em 1em .65em;border:1.5px solid #3f5f4c;border-radius:4px;color:#f4f5f1;transition:background-color .2s,border-color .2s,color .2s}.ds-tag:hover{border-color:#c3c9c8}.ds-tag:focus-visible{outline:3px solid #f2c200;outline-offset:3px}.ds-tag-current{background:#f4f5f1;color:#121614;border-color:#f4f5f1}"
+    },
+    {
+      "name": "Enamel Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Carries facts, tables and long reading; double rim like an enamel sign.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-plate\"><h3>Voltigieren</h3><dl class=\"ds-facts\"><dt>Für</dt><dd>Kinder und Jugendliche</dd><dt>Kosten</dt><dd>54 € im Monat</dd></dl></div></div>",
+      "css": ".ds-ground{background:#1d3a2b;padding:24px}.ds-plate{background:#f4f5f1;color:#121614;border-radius:8px;padding:2rem;box-shadow:inset 0 0 0 3px #f4f5f1,inset 0 0 0 5px #121614,0 2px 0 rgb(0 0 0/.25),0 18px 30px -18px rgb(0 0 0/.55);font:400 1.0625rem/1.6 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-plate h3{font:800 2rem/.95 \"Barlow Condensed\",sans-serif;text-transform:uppercase;margin:0 0 1rem}.ds-facts{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;align-items:baseline;margin:0}.ds-facts dt{font:600 .95rem/1.3 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#4a5650}.ds-facts dd{margin:0}"
+    },
+    {
+      "name": "Who Switch",
+      "kind": "chip",
+      "refersTo": "switch-option-checked",
+      "description": "Segmented 'Für wen suchen Sie?' filter that moves matching doors to the front.",
+      "html": "<fieldset class=\"ds-who\"><legend>Für wen suchen Sie?</legend><div class=\"ds-who-o\"><label><input type=\"radio\" name=\"dsw\" checked><span>Alle</span></label><label><input type=\"radio\" name=\"dsw\"><span>Mein Kind</span></label><label><input type=\"radio\" name=\"dsw\"><span>Mein Pferd</span></label></div></fieldset>",
+      "css": ".ds-who{background:#1d3a2b;color:#f4f5f1;border:0;padding:16px;margin:0}.ds-who legend{float:left;width:100%;font:600 1rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#a9bcae;margin-bottom:.7rem}.ds-who-o{display:flex;border:1.5px solid #c3c9c8;border-radius:6px;overflow:hidden;clear:both}.ds-who label{position:relative;flex:1 1 auto;cursor:pointer}.ds-who label+label{border-left:1.5px solid #c3c9c8}.ds-who input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.ds-who span{display:block;text-align:center;white-space:nowrap;font:600 1.3rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:.85rem 1.25rem .8rem;transition:background-color .25s,color .25s}.ds-who label:hover span{background:#244634}.ds-who input:checked+span{background:#f4f5f1;color:#121614}.ds-who input:focus-visible+span{outline:3px solid #f2c200;outline-offset:-5px}"
+    },
+    {
+      "name": "Box Door",
+      "kind": "custom",
+      "refersTo": "door",
+      "description": "Signature offer card: framed photo opening, enamel plate with fact rows; steps forward when it matches the audience filter.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-door ds-match\"><div class=\"ds-door-top\"><div class=\"ds-photo\"></div></div><div class=\"ds-door-bottom\"><div class=\"ds-dplate\"><h3><a href=\"#\">Reitunterricht</a></h3><dl><div><dt>Für</dt><dd>Einstieg bis Turnier</dd></div><div><dt>Wie</dt><dd>Longe, Gruppe</dd></div><div><dt>Kosten</dt><dd>ab 235 €</dd></div></dl><div class=\"ds-acts\"><span class=\"ds-go\">Ansehen →</span><a class=\"ds-book\" href=\"#\">Buchen</a></div></div></div></div></div>",
+      "css": ".ds-ground{background:#1d3a2b;padding:24px}.ds-door{display:grid;grid-template-rows:12rem auto;width:380px;background:#244634;border:4px solid #10251a;border-radius:3px;box-shadow:0 1px 0 rgb(255 255 255/.05),0 20px 30px -22px rgb(0 0 0/.7);color:#121614;transition:translate .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}.ds-door.ds-match{translate:0 -6px;box-shadow:0 0 0 2px #f4f5f1,0 26px 36px -20px rgb(0 0 0/.8)}.ds-door:focus-within{outline:3px solid #f2c200;outline-offset:4px}.ds-door-top{position:relative;overflow:hidden;background:#10251a;border-bottom:8px solid #10251a}.ds-photo{position:absolute;inset:0;background:linear-gradient(160deg,#8c6a46,#c9a676 55%,#6d7a4c);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-door:hover .ds-photo{transform:scale(1.04)}.ds-door-bottom{padding:.7rem;background-image:linear-gradient(90deg,transparent 0 calc(100% - 2px),rgb(0 0 0/.18) calc(100% - 2px));background-size:3.25rem 100%}.ds-dplate{background:#f4f5f1;border-radius:6px;padding:.9rem .85rem 1rem;box-shadow:inset 0 0 0 2px #f4f5f1,inset 0 0 0 4px #121614,0 2px 0 rgb(0 0 0/.3);font:400 1rem/1.35 \"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-dplate h3{font:800 1.9rem/.95 \"Barlow Condensed\",sans-serif;text-transform:uppercase;margin:0 0 .6rem}.ds-dplate h3 a{color:inherit;text-decoration:none}.ds-dplate a:focus-visible{outline:none}.ds-dplate dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0}.ds-dplate dt{font:600 .8rem/1.3 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#4a5650}.ds-dplate dd{margin:.15rem 0 0}.ds-acts{display:flex;justify-content:space-between;align-items:center;min-height:2.25rem;padding-top:.9rem}.ds-go{display:inline-flex;gap:.4rem;font:700 1rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid #121614;padding-bottom:.15rem;transition:gap .3s cubic-bezier(.16,1,.3,1)}.ds-door:hover .ds-go{gap:.75rem}.ds-book{font:700 .95rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;background:#f2c200;color:#121614;padding:.45rem .55rem .4rem;border-radius:3px;transition:background-color .2s}.ds-book:hover{background:#ffd633}.ds-book:focus-visible{outline:3px solid #f2c200;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Stalltafel Notice List",
+      "kind": "custom",
+      "refersTo": "note-row",
+      "description": "Notice rows on an enamel plate: 3:2 cover thumbnail, meta, title, teaser, arrow.",
+      "html": "<div class=\"ds-plate\"><ol class=\"ds-notes\"><li><a href=\"#\"><span class=\"ds-thumb\"></span><span class=\"ds-nt\"><span class=\"ds-meta\"><time>14.07.2026</time> · Sponsoring</span><strong>Multifunktionsraum für alle</strong><span class=\"ds-teaser\">Aus unserem ehemaligen Vereinsrestaurant soll ein Raum für Gemeinschaft entstehen.</span></span><span class=\"ds-arrow\">→</span></a></li><li><a href=\"#\"><span class=\"ds-thumb\"></span><span class=\"ds-nt\"><span class=\"ds-meta\"><time>03.07.2026</time> · Save the date</span><strong>Hoffest</strong><span class=\"ds-teaser\">Auch in diesem Jahr feiern wir wieder unser Hoffest.</span></span><span class=\"ds-arrow\">→</span></a></li></ol></div>",
+      "css": ".ds-plate{background:#f4f5f1;color:#121614;border-radius:8px;padding:2rem;box-shadow:inset 0 0 0 3px #f4f5f1,inset 0 0 0 5px #121614;font:400 1.0625rem/1.6 \"Atkinson Hyperlegible Next\",system-ui,sans-serif}.ds-notes{list-style:none;padding:0;margin:0;border-top:2px solid #121614}.ds-notes li{border-bottom:1px solid #cfd4cd}.ds-notes a{display:grid;grid-template-columns:8rem minmax(0,1fr) auto;align-items:center;gap:1.5rem;padding:1rem .25rem;color:inherit;text-decoration:none;transition:background-color .2s}.ds-notes a:hover{background:#e6e9e3}.ds-notes a:focus-visible{outline:3px solid #1d3a2b;outline-offset:3px;border-radius:2px}.ds-thumb{aspect-ratio:3/2;border-radius:3px;background:linear-gradient(160deg,#c9a676,#8c6a46);box-shadow:inset 0 0 0 1px #cfd4cd}.ds-nt{display:grid;gap:.3rem}.ds-meta{font:600 .95rem/1.2 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#4a5650}.ds-meta time{color:#121614;font-weight:700}.ds-notes strong{font:800 1.5rem/1.05 \"Barlow Condensed\",sans-serif;text-transform:uppercase}.ds-teaser{color:#4a5650}.ds-arrow{font-size:1.4rem;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-notes a:hover .ds-arrow{transform:translateX(4px)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "tag",
+      "description": "Brand left, sign tags right, yellow Reitbuch action last.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-brand\">Reitverein Gut Hanbruch e.V.<small>Reitschule und Pensionsstall im Aachener Süden</small></span><nav><a class=\"ds-t\" href=\"#\">Unterricht</a><a class=\"ds-t ds-cur\" href=\"#\">Verein</a><a class=\"ds-a\" href=\"#\">Reitbuch</a></nav></header>",
+      "css": ".ds-head{display:flex;align-items:center;gap:1.5rem;background:#1d3a2b;color:#f4f5f1;padding:1.25rem}.ds-brand{display:grid;gap:.2rem;font:700 1.3rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.02em}.ds-brand small{font:400 .9rem/1.25 \"Atkinson Hyperlegible Next\",sans-serif;text-transform:none;letter-spacing:0;color:#a9bcae}.ds-head nav{margin-left:auto;display:flex;gap:.4rem;align-items:center}.ds-t{font:600 1.05rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:#f4f5f1;padding:.7em 1em .65em;border:1.5px solid #3f5f4c;border-radius:4px}.ds-t:hover{border-color:#c3c9c8}.ds-cur{background:#f4f5f1;color:#121614;border-color:#f4f5f1}.ds-a{margin-left:.4rem;font:700 1.05rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:.75em 1em .7em;background:#f2c200;color:#121614;border-radius:4px}.ds-a:hover{background:#ffd633}.ds-head a:focus-visible{outline:3px solid #f2c200;outline-offset:3px}"
+    },
+    {
+      "name": "Price Table",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Stable-notice price table on an enamel plate; tabular, right-aligned amounts.",
+      "html": "<div class=\"ds-plate\"><table class=\"ds-prices\"><thead><tr><th>Leistung</th><th class=\"n\">A-Mitglied</th></tr></thead><tbody><tr class=\"g\"><th colspan=\"2\">Reiten</th></tr><tr><th>Gruppenstunde, 10er-Karte</th><td class=\"n\">290,00 €</td></tr><tr><th>Einzel-/Longenstunde, 10er-Karte</th><td class=\"n\">350,00 €</td></tr></tbody></table></div>",
+      "css": ".ds-plate{background:#f4f5f1;color:#121614;border-radius:8px;padding:2rem;box-shadow:inset 0 0 0 3px #f4f5f1,inset 0 0 0 5px #121614;font:400 1.0625rem/1.6 \"Atkinson Hyperlegible Next\",system-ui,sans-serif}.ds-prices{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}.ds-prices th,.ds-prices td{text-align:left;padding:.7rem .75rem .7rem 0;border-bottom:1px solid #cfd4cd}.ds-prices thead th{font:600 .95rem/1.2 \"Barlow Condensed\",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#4a5650;border-bottom:2px solid #121614}.ds-prices tbody th{font-weight:400}.ds-prices .n{text-align:right;padding-right:0;font-weight:700;white-space:nowrap}.ds-prices tr.g th{font:800 1.2rem/1 \"Barlow Condensed\",sans-serif;text-transform:uppercase;padding-top:1.4rem;border-bottom:1px solid #121614}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stallgasse",
+    "overview": "The site is a stable aisle. The ground of every page is box-door green paint; photographs sit in dark door frames like the open top half of a box door; reading content is lettered onto cool enamel plates with a double rim, the way a Boxenschild is made. Headlines are sign lettering, condensed and uppercase; running text is set for reading in a hyperlegible sans. The visitor walks past doors that share one anatomy and sweeps the row, rather than reading a brochure.\n\nDensity is moderate and factual: plates state Alter, Wann, Kosten in the same fact-row anatomy everywhere, and every number is tabular. Club yellow is a law, not an accent: it marks only what can be clicked to book or act, plus the interaction states (focus ring, text selection) that belong to acting. Motion is mechanical and slow-eased: doors slide to their new place in the aisle and step forward, plates do not bounce.\n\nImagery is the club's own documentary photography: candid, daylight, real horses and members. Two door photos (Ferienkurse, Voltigieren) are AI-generated stand-ins made to match that register (amateur phone look, no text or logos); their prompt and provenance are embedded in the JPEG metadata, and they are placeholders to be replaced by real club photos when available. Stalltafel notices carry a cover image (club flyers or photos), shown as a 3:2 thumbnail in the notice list and as a framed cover on the post page.",
+    "keyCharacteristics": [
+      "Door-green ground on every page; enamel plates carry tables, facts and long reading.",
+      "Every photograph is framed as a door opening (dark frame border, 3px corners), never floats bare.",
+      "One door anatomy reused: framed photo above, enamel plate with fact rows below.",
+      "Yellow exists only on actions and action states.",
+      "Condensed uppercase sign lettering for headings and labels; Atkinson Hyperlegible Next for reading; tabular numerals throughout."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Is Law Rule",
+        "body": "Yellow appears only on something you can click to book or act, and on the focus/selection states of acting. Never on headings, decoration, badges, backgrounds or static facts. The club logo's own yellow is an identity asset and is exempt. When a door is dimmed by the filter, its yellow Buchen tag hides rather than dims.",
+        "section": "colors"
+      },
+      {
+        "name": "The Enamel Carries Reading Rule",
+        "body": "Tables, fact rows and long text that must be scanned sit on an enamel plate in ink. Short prose may run directly on the green in enamel, capped at 66ch.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Every number is tabular (body default); price columns are additionally lining, right-aligned, bold, never wrapped on wide screens.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sign Lettering Rule",
+        "body": "Headings and all-caps labels use Barlow Condensed only; Atkinson is never uppercased.",
+        "section": "typography"
+      },
+      {
+        "name": "The Enamel Rim Rule",
+        "body": "A plate without its double rim is not a plate; never replace the rim with a plain border or a card shadow alone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep door green as the ground of every page and put scannable facts on enamel plates with the double rim.",
+      "Do frame every photograph in frame green (4px border, 3px corners). No bars or grilles over photos: they read as a cage.",
+      "Do mark AI-generated stand-in photos in their file metadata and replace them with real club photos when available.",
+      "Do reuse the door anatomy for any offer: framed photo, plate, fact rows, link.",
+      "Do set every price in tabular numerals, right-aligned and bold in tables.",
+      "Do use the 3px yellow focus ring (door green inside plates) on every interactive element."
+    ],
+    "donts": [
+      "Don't put yellow on anything that is not an action or an action state; the logo is the only exception.",
+      "Don't uppercase or letter-space Atkinson Hyperlegible Next; caps belong to Barlow Condensed.",
+      "Don't float unframed photos or full-bleed photo heroes on the green.",
+      "Don't replace the enamel rim with generic card borders or soft-only card shadows.",
+      "Don't use rounded pills or radii above 8px."
+    ]
+  }
+}

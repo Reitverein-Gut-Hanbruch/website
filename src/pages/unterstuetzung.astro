@@ -1,0 +1,111 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { club } from "../data/site";
+import reithalle from "../assets/photos/reithalle.jpg";
+import stawag from "../assets/stawag.png";
+---
+<Base title="Spenden & Sponsoring" description="Spenden und Sponsoring für den gemeinnützigen Reitverein Gut Hanbruch e.V.: Spendenkonto, PayPal, Bannerwerbung in der Reithalle und Außenwerbung.">
+  <PageHead
+    title="Sponsoring unserer Vereinsarbeit"
+    lead="Als gemeinnütziger Verein sind wir auf Unterstützung angewiesen, um unsere Vereinsziele und viele Projekte realisieren zu können. Neben Spenden ist Sponsoring bei uns auch in Form von Werbeanbringung möglich."
+    photo={reithalle}
+    alt="Zwei Ponys und ein Pferd in der Reithalle, an der Bande ein Werbebanner"
+  />
+
+  <section class="wrap section split" id="spenden" aria-labelledby="spenden-title">
+    <div class="prose">
+      <h2 id="spenden-title" class="block-title">Spenden</h2>
+      <p>Möchten Sie uns durch Spenden unterstützen? Dann freuen wir uns über jeden Betrag, der auf unser Spendenkonto eingeht, und stellen auf Nachfrage gerne eine Spendenbescheinigung aus.</p>
+      <p>Über besondere Projekte informieren wir auf der <a href="/archiv">Stalltafel</a> oder auf Instagram: <a href={club.instagram} rel="noopener">instagram.com/rvhanbruch</a>. Aktuell sammeln wir für den <a href="/archiv/sponsoring">Multifunktionsraum für alle</a>.</p>
+      <p>Vielen Dank für Ihre Unterstützung!</p>
+    </div>
+    <div class="plate donate">
+      <h3>Spendenkonto</h3>
+      <dl class="facts">
+        <dt>Inhaber</dt><dd>{club.name}</dd>
+        <dt>Bank</dt><dd>{club.bank}</dd>
+        <dt>IBAN</dt><dd class="iban" id="iban">{club.iban}</dd>
+      </dl>
+      <div class="actions">
+        <button class="tag copy" type="button" data-copy={club.iban.replace(/\s/g, "")}><Icon name="copy" /><span>IBAN kopieren</span></button>
+        <form action="https://www.paypal.com/donate" method="post" target="_top">
+          <input type="hidden" name="hosted_button_id" value={club.paypalButtonId} />
+          <button class="act" type="submit">Mit PayPal spenden <Icon name="external" /></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section split" id="werbung" aria-labelledby="werbung-title">
+    <div class="prose">
+      <h2 id="werbung-title" class="block-title">Werbeanbringung</h2>
+      <p>Werbefläche bieten wir sowohl als Bannerwerbung in der Reithalle als auch als Außenwerbung auf unserem Parkplatz an. Bei Interesse können Sie sich gerne an unser Büro wenden und sich detailliert über die Möglichkeiten informieren.</p>
+      <div class="actions">
+        <a class="act" href={`mailto:${club.mail}?subject=Werbeanbringung`}>Büro anschreiben <Icon name="mail" /></a>
+      </div>
+    </div>
+    <div class="plate">
+      <h3>Unsere Werbepartner</h3>
+      <p>Aktuell werden wir unter anderem durch folgende Werbepartner unterstützt:</p>
+      <a class="partner" href="https://www.stawag.de" rel="noopener">
+        <Image src={stawag} alt="STAWAG" width={360} />
+        <span>STAWAG – Stadt- und Städteregionswerke Aachen AG <Icon name="external" /></span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const label = btn.querySelector("span");
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        if (label) label.textContent = "IBAN kopiert";
+      } catch {
+        if (label) label.textContent = "Bitte manuell kopieren";
+      }
+      setTimeout(() => label && (label.textContent = "IBAN kopieren"), 2500);
+    });
+  });
+</script>
+
+<style>
+  .copy {
+    background: none;
+    cursor: pointer;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .copy:hover {
+    background: var(--enamel-2);
+  }
+
+  .partner {
+    display: grid;
+    gap: 0.75rem;
+    text-decoration: none;
+    padding-top: 0.5rem;
+  }
+
+  .partner img {
+    width: min(100%, 18rem);
+  }
+
+  .partner span {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-weight: 700;
+  }
+
+  .partner :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+</style>

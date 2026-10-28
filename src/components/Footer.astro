@@ -1,0 +1,189 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import Icon from "./Icon.astro";
+import { club, nav } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" id="kontakt">
+  <div class="wrap gate">
+    <div class="gate-sign">
+      <h2>So finden Sie<br />zu uns</h2>
+      <address class="plate">
+        <Image src={logo} alt="" width={88} height={98} />
+        <div>
+          <strong>{club.name}</strong><br />
+          {club.street}<br />
+          {club.city}
+          <a class="map" href={club.map} rel="noopener">Auf der Karte zeigen <Icon name="external" /></a>
+        </div>
+      </address>
+    </div>
+
+    <ul class="lines">
+      <li>
+        <span class="line-label">Büro</span>
+        <a href={club.phone.href}><Icon name="phone" />{club.phone.label}</a>
+      </li>
+      <li>
+        <span class="line-label">Reitlehrerbüro</span>
+        <a href={club.teacherPhone.href}><Icon name="phone" />{club.teacherPhone.label}</a>
+      </li>
+      <li>
+        <span class="line-label">E-Mail</span>
+        <a href={`mailto:${club.mail}`}><Icon name="mail" />{club.mail}</a>
+      </li>
+      <li>
+        <span class="line-label">Instagram</span>
+        <a href={club.instagram} rel="noopener"><Icon name="instagram" />@rvhanbruch</a>
+      </li>
+      <li>
+        <span class="line-label">Kurse buchen</span>
+        <a href={club.reitbuch} rel="noopener"><Icon name="calendar" />Online-Reitbuch</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="wrap base">
+    <nav aria-label="Fußnavigation">
+      <a href="/">Start</a>
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/rechtliches">Impressum &amp; Datenschutz</a>
+    </nav>
+    <p>© {year} {club.name} · gemeinnütziger Verein</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--frame);
+    border-top: 6px solid var(--frame-2);
+    margin-top: var(--space-6);
+  }
+
+  .gate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .gate-sign h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  address {
+    font-style: normal;
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    max-width: 30rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  address img {
+    width: 72px;
+    flex: none;
+  }
+
+  address strong {
+    font: 800 1.35rem/1.1 var(--font-sign);
+    text-transform: uppercase;
+  }
+
+  .map {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .map :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .lines {
+    list-style: none;
+    padding: 0;
+    align-self: end;
+  }
+
+  .lines li {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule-on-door);
+  }
+
+  .line-label {
+    font: 600 1rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--moss);
+  }
+
+  .lines a {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    font: 700 clamp(1.2rem, 1rem + 0.6vw, 1.5rem)/1.1 var(--font-sign);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .lines a:hover {
+    color: var(--yellow);
+  }
+
+  .lines :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    color: var(--moss);
+  }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--rule-on-door);
+    font-size: 0.95rem;
+    color: var(--moss);
+  }
+
+  .base nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .base a {
+    text-decoration: none;
+  }
+
+  .base a:hover {
+    color: var(--enamel);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .gate {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .lines li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+  }
+</style>

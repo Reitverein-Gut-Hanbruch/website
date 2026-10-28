@@ -1,0 +1,212 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { club, downloads } from "../data/site";
+import dressur from "../assets/photos/dressur.jpg";
+---
+<Base title="Reitunterricht & Voltigieren in Aachen" description="Reitunterricht und Voltigieren beim RV Gut Hanbruch in Aachen: Longe, Gruppen- und Einzelstunden, Ponyclub, Ferienkurse, Ausritte in den Stadtwald.">
+  <PageHead
+    title="Reiten und Voltigieren"
+    lead="Wir vermitteln Anfänger:innen eine solide Basis und Fortgeschrittenen leistungsgerechte Förderung, auf aktuell acht vereinseigenen Schulpferden."
+    photo={dressur}
+    alt="Eine Reiterin auf einem Rappen trabt auf dem Außenplatz"
+  >
+    <Fragment slot="actions">
+      <a class="act" href={club.reitbuch} rel="noopener">Kurse im Reitbuch <Icon name="external" /></a>
+      <a class="tag" href={club.teacherPhone.href}><Icon name="phone" /> Reitlehrerbüro</a>
+    </Fragment>
+  </PageHead>
+
+  <section class="wrap section split" id="reiten" aria-labelledby="reiten-title">
+    <div class="prose">
+      <h2 id="reiten-title" class="block-title">Reitunterricht</h2>
+      <p>Der Unterricht findet in kleinen Gruppen statt. Auf Wunsch können auch Einzelstunden gebucht werden.</p>
+      <p>Neueinsteiger:innen ohne Reiterfahrung erhalten zunächst Unterricht an der Longe. Auch mit neuen Reitschüler:innen bzw. Wiedereinsteiger:innen vereinbaren wir im ersten Termin eine Einzelstunde, um die Reitkenntnisse einschätzen zu können und die passende Gruppe zu finden.</p>
+      <p class="on-door-muted">Die erste Stunde vereinbaren Sie am einfachsten direkt mit dem Reitlehrerbüro: <a href={club.teacherPhone.href}>{club.teacherPhone.label}</a>.</p>
+    </div>
+    <div class="plate">
+      <h3>Unser Angebot im Überblick</h3>
+      <ul class="list">
+        <li>Longenstunden, Sitzschulung an der Longe</li>
+        <li>Gruppenstunden für Anfänger und Fortgeschrittene</li>
+        <li>Unterricht für Spät- und Wiedereinsteiger</li>
+        <li>Einzelstunden zur intensiven Förderung</li>
+        <li>Springunterricht, Parcoursspringen</li>
+        <li>Förderstunden für Turnierreiter</li>
+        <li>begleitete Turnierteilnahme mit Schulpferden</li>
+        <li id="ausritte">Ausritte in den Aachener Stadtwald</li>
+        <li>theoretischer Unterricht</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section split" id="voltigieren" aria-labelledby="volti-title">
+    <div class="prose">
+      <h2 id="volti-title" class="block-title">Voltigieren</h2>
+      <p>Turnen und Akrobatik auf dem galoppierenden Pferd: Bei uns trainieren Voltigiererinnen und Voltigierer vom ersten Training bis zum Turnier.</p>
+      <p>Geturnt wird allein, zu zweit oder in der Gruppe. Gefragt sind Kraft, Körperspannung, Gleichgewicht und Ausdruck, dazu Teamgeist und ein feines Gespür für den Partner Pferd. Das Pferd geht dabei an der Longe; die Longenführerin oder der Longenführer ist fester Teil des Teams.</p>
+      <p>Auf Gut Hanbruch trainieren aktuell zwei Voltigiergruppen regelmäßig, und wir bauen den Voltigiersport weiter aus. Neue Voltigiererinnen und Voltigierer sind herzlich willkommen.</p>
+      <p class="on-door-muted">Die Grundlagen des Voltigierens vermitteln wir außerdem in unseren Angeboten für Schulen und Kindergärten.</p>
+    </div>
+    <div class="plate">
+      <h3>Voltigiergruppen</h3>
+      <dl class="facts">
+        <dt>Für</dt><dd>Einstieg bis Turnier</dd>
+        <dt>Training</dt><dd>zwei Gruppen, regelmäßig an der Longe</dd>
+        <dt>Beitrag</dt><dd>54,00 € im Monat</dd>
+      </dl>
+      <p class="fineprint">Freie Plätze erfragen Sie bitte im Büro: <a href={`mailto:${club.mail}`}>{club.mail}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="trainer-gesucht" aria-labelledby="trainer-title">
+    <div class="plate recruit">
+      <div>
+        <h2 id="trainer-title">Wir suchen Verstärkung: Trainer:in für Voltigieren</h2>
+        <p class="lead">Damit unser Voltigiersport weiter wachsen kann, suchen wir eine Trainerin oder einen Trainer für Voltigieren.</p>
+        <p>Sie bringen Erfahrung im Voltigiersport mit und haben Freude daran, Voltigiererinnen und Voltigierer gemeinsam mit unserem Team vom Einstieg bis zum Turnier zu begleiten. Umfang, Qualifikation und Rahmen besprechen wir gern persönlich.</p>
+      </div>
+      <div class="recruit-contact">
+        <h3>Interesse?</h3>
+        <p>Melden Sie sich gern unverbindlich per E-Mail oder telefonisch im Büro.</p>
+        <div class="actions">
+          <a class="act" href="mailto:soeren.schoenbrod@reitverein-gut-hanbruch.de?subject=Trainer%3Ain%20Voltigieren">Jetzt melden <Icon name="mail" /></a>
+          <a class="tag recruit-phone" href={club.phone.href}><Icon name="phone" /> {club.phone.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="ponyclub" aria-labelledby="kinder-title">
+    <h2 id="kinder-title" class="block-title">Für Kinder: Ponyclub und Ferienkurse</h2>
+    <p class="lead prose" id="ferien">Prinz, Fritzi und ihre Freunde freuen sich auf euch. Die Kurse für Kinder werden über das Online-Reitbuch gebucht; neue Termine stehen immer zuerst auf der <a href="/archiv">Stalltafel</a>.</p>
+    <div class="plate-row" style="margin-top: 2rem">
+      <article class="plate">
+        <h3>Ponyclub</h3>
+        <p>Erste Erfahrungen in Pflege und Umgang der Ponys und im Reiten.</p>
+        <dl class="facts">
+          <dt>Alter</dt><dd>ab 4 Jahre</dd>
+          <dt>Wann</dt><dd>einzelne Samstage, 14.30–16.30 Uhr</dd>
+          <dt>Kosten</dt><dd>25,00 €</dd>
+        </dl>
+      </article>
+      <article class="plate">
+        <h3>Ponyclub XXL</h3>
+        <p>Sommerferien-Special: ein ganzer Vormittag mit den Ponys, zwei Einheiten mit unterschiedlichem Programm, einzeln buchbar.</p>
+        <dl class="facts">
+          <dt>Wann</dt><dd>montags in den Sommerferien, 9–13 Uhr</dd>
+          <dt>Kosten</dt><dd>49,00 € pro Tag, 90,00 € für zwei Tage</dd>
+        </dl>
+      </article>
+      <article class="plate">
+        <h3>Junior-Reiter:in</h3>
+        <p>Einstieg in das Reiterleben: mehr über Pferde, ihre Pflege und erste Galoppsprünge.</p>
+        <dl class="facts">
+          <dt>Für</dt><dd>Grundschule, Klasse 1 bis 4</dd>
+          <dt>Wann</dt><dd>4 Vormittage in den Ferien, 9.30–12.30 Uhr</dd>
+          <dt>Kosten</dt><dd>139,00 €</dd>
+        </dl>
+      </article>
+      <article class="plate">
+        <h3>Vom Ponyfreund zum Reiterkind</h3>
+        <p>Erste Reitübungen, Balance und Körpergefühl. Nach Ponyclub XXL oder Junior-Kurs.</p>
+        <dl class="facts">
+          <dt>Alter</dt><dd>6 bis 10 Jahre</dd>
+          <dt>Wann</dt><dd>freitags in den Sommerferien, 14–15.30 Uhr</dd>
+          <dt>Kosten</dt><dd>29,00 €</dd>
+        </dl>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="act" href={club.reitbuch} rel="noopener">Kurse buchen <Icon name="external" /></a>
+      <a class="tag" href={downloads.elterninfo} download><Icon name="download" /> Elterninformation (PDF)</a>
+      <a class="tag" href="/archiv/sommerferien"><Icon name="calendar" /> Sommerprogramm 2026</a>
+    </div>
+  </section>
+
+  <section class="wrap section" id="preise" aria-labelledby="preise-title">
+    <div class="split">
+      <div class="prose">
+        <h2 id="preise-title" class="block-title">Preise</h2>
+        <p>Die aufgeführten Preise gelten für Mitglieder des Vereins. Eine Mitgliedschaft ist aus Versicherungsgründen für die Teilnahme am Unterricht notwendig.</p>
+        <p><a href="/verein#mitgliedschaft">Mitgliedschaft und Beiträge</a></p>
+      </div>
+      <div class="plate table-scroll">
+        <table class="prices">
+          <caption class="visually-hidden">Preise Unterricht</caption>
+          <thead>
+            <tr><th scope="col">Leistung</th><th scope="col" class="num">A-Mitglied</th><th scope="col" class="num">B/C-Mitglied</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th colspan="3" scope="rowgroup">Reiten</th></tr>
+            <tr><th scope="row">Gruppenstunde, 10er-Karte</th><td class="num" data-label="A-Mitglied">290,00 €</td><td class="num" data-label="B/C-Mitglied">235,00 €</td></tr>
+            <tr><th scope="row">Einzel-/Longenstunde, 10er-Karte</th><td class="num" data-label="A-Mitglied">350,00 €</td><td class="num" data-label="B/C-Mitglied">290,00 €</td></tr>
+            <tr><th scope="row">Reitbeteiligungen, 10er-Karte</th><td class="num" colspan="2">95,00 €</td></tr>
+            <tr><th scope="row">Ausritte bis max. 90 min</th><td class="num" colspan="2">1 Std. Zehnerkarte</td></tr>
+            <tr><th scope="row">Ausritte über 90 min</th><td class="num" colspan="2">nach Dauer, mind. 2 Std. Zehnerkarte</td></tr>
+            </tbody>
+          <tbody>
+            <tr class="group"><th colspan="3" scope="rowgroup">Voltigieren</th></tr>
+            <tr><th scope="row">monatlich</th><td class="num" colspan="2">54,00 €</td></tr>
+          </tbody>
+        </table>
+        <p class="fineprint">
+          <strong>A-Mitglied:</strong> Erwachsene ab 18 Jahre, soweit nicht B-Mitglied.<br />
+          <strong>B-Mitglied:</strong> Ehepartner von A-Mitgliedern, Jugendliche bis 18 Jahre, Schüler und Studenten bis 25 Jahre.<br />
+          <strong>C-Mitglied:</strong> Kinder bis 18 Jahre von A-Mitgliedern, Geschwister bis 18 Jahre von B-Mitgliedern.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .recruit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .recruit h2 {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    margin-bottom: 1rem;
+    max-width: 26ch;
+  }
+
+  .recruit p {
+    max-width: 60ch;
+  }
+
+  .recruit p + p {
+    margin-top: 0.9rem;
+  }
+
+  .recruit-contact {
+    border-left: 1px solid var(--plate-rule);
+    padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .recruit-contact h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .recruit-phone {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .recruit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recruit-contact {
+      border-left: 0;
+      border-top: 1px solid var(--plate-rule);
+      padding-left: 0;
+      padding-top: 1.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { club } from "../data/site";
+---
+<Base title="Seite nicht gefunden" description="Diese Seite gibt es auf der Website des Reitvereins Gut Hanbruch nicht (mehr).">
+  <section class="wrap lost">
+    <h1>Diese Box ist leer.</h1>
+    <p class="lead">Die Seite, die Sie suchen, gibt es nicht (mehr). Vielleicht wurde sie beim Umbau der Website verschoben.</p>
+    <div class="actions">
+      <a class="act" href="/">Zur Startseite <Icon name="arrow" /></a>
+      <a class="tag" href="/unterricht">Unterricht</a>
+      <a class="tag" href="/pension">Pension</a>
+      <a class="tag" href="/archiv">Aktuelles</a>
+    </div>
+    <p class="on-door-muted">Fragen? <a href={`mailto:${club.mail}`}>{club.mail}</a> · <a href={club.phone.href}>{club.phone.label}</a></p>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    padding-block: clamp(3rem, 10vw, 7rem) var(--space-5);
+  }
+
+  .lost h1 {
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .lost .lead {
+    max-width: 46ch;
+  }
+
+  .lost .actions {
+    margin-block: 2rem;
+  }
+</style>

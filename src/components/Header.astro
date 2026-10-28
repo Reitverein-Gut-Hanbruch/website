@@ -1,0 +1,214 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import Icon from "./Icon.astro";
+import { club, nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+---
+<header class="site-header wrap">
+  <a class="brand" href="/">
+    <Image src={logo} alt="" width={64} height={71} loading="eager" />
+    <span class="brand-text">
+      <span class="brand-name">{club.name}</span>
+      <span class="brand-tag">{club.tagline}</span>
+    </span>
+  </a>
+
+  <nav class="nav-wide" aria-label="Hauptnavigation">
+    <ul>
+      {nav.map((item) => (
+        <li><a class="tag" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+    <a class="act" href={club.reitbuch} rel="noopener">Reitbuch <Icon name="external" /></a>
+  </nav>
+
+  <details class="nav-narrow">
+    <summary class="tag" aria-label="Menü"><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span>Menü</span></summary>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="/" aria-current={path === "/" ? "page" : undefined}>Start</a></li>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="act" href={club.reitbuch} rel="noopener">Online-Reitbuch <Icon name="external" /></a>
+      <p class="nav-contact">
+        <a href={club.teacherPhone.href}><Icon name="phone" /> Reitlehrerbüro {club.teacherPhone.label}</a>
+        <a href={`mailto:${club.mail}`}><Icon name="mail" /> {club.mail}</a>
+      </p>
+    </nav>
+  </details>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .brand img {
+    width: clamp(48px, 5vw, 60px);
+    height: auto;
+    flex: none;
+  }
+
+  .brand-text {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .brand-name {
+    font: 700 clamp(1.1rem, 0.95rem + 0.6vw, 1.4rem)/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-tag {
+    font-size: 0.9rem;
+    line-height: 1.25;
+    color: var(--moss);
+  }
+
+  .nav-wide {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-wide ul {
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .nav-wide .tag[aria-current="page"] {
+    background: var(--enamel);
+    color: var(--ink);
+    border-color: var(--enamel);
+  }
+
+  .nav-wide .act {
+    margin-left: 0.4rem;
+    font-size: 1.05rem;
+    padding: 0.75em 1em 0.7em;
+  }
+
+  .nav-narrow {
+    display: none;
+    margin-left: auto;
+  }
+
+  .nav-narrow summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .nav-narrow summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-narrow :global(.i-close),
+  .nav-narrow[open] :global(.i-open) {
+    display: none;
+  }
+
+  .nav-narrow[open] :global(.i-close) {
+    display: block;
+  }
+
+  .nav-narrow nav {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    top: calc(100% - 0.25rem);
+    background: var(--frame);
+    border: 1.5px solid var(--rule-on-door);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem 1.5rem;
+    box-shadow: 0 24px 40px -12px rgb(0 0 0 / 0.6);
+  }
+
+  .nav-narrow ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .nav-narrow li a {
+    display: block;
+    font: 800 2rem/1 var(--font-sign);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule-on-door);
+  }
+
+  .nav-narrow li a[aria-current="page"] {
+    background: var(--enamel);
+    color: var(--ink);
+    padding-inline: 0.6rem;
+    border-radius: var(--radius);
+  }
+
+  .nav-contact {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .nav-contact a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    text-decoration: none;
+    color: var(--moss);
+  }
+
+  .nav-contact :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  @media (max-width: 1180px) {
+    .nav-wide {
+      display: none;
+    }
+
+    .nav-narrow {
+      display: block;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .brand-tag {
+      display: none;
+    }
+
+    .nav-narrow summary span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+</style>

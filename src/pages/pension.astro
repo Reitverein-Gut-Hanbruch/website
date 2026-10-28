@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { club } from "../data/site";
+import stallAussen from "../assets/photos/stall-aussen.jpg";
+
+const boxes = [
+  ["Großpferd Fensterbox", "430,00 €"],
+  ["Großpferd Innenbox", "405,00 €"],
+  ["Großpferd mit Paddock", "475,00 €"],
+  ["Pony Fensterbox", "380,00 €"],
+  ["Pony Innenbox", "355,00 €"],
+  ["Pony mit Paddock", "425,00 €"],
+];
+
+const services = [
+  ["Tägliches Ausmisten", "120,00 €"],
+  ["Misten außer sonn-/feiertags", "90,00 €"],
+  ["Misten außer 1× werktags plus sonn-/feiertags", "70,00 €"],
+  ["Spänebox Leinstroh", "15,00 € pro Ballen"],
+  ["Spänebox Späne", "17,00 € pro Ballen"],
+  ["Nasses Heu", "50,00 €"],
+  ["Heunetz befüllen (Abendration)", "30,00 €"],
+  ["Täglicher Weide-/Paddockservice", "35,00 €"],
+  ["Weide-/Paddockservice außer sonn-/feiertags", "20,00 €"],
+  ["Gamaschen/Fliegenmaske anziehen", "5,00 €"],
+];
+---
+<Base title="Pferdepension in Aachen" description="Pensionsboxen in Vollpension auf Gut Hanbruch in Aachen: große Fensterboxen, 3× täglich Futter, Reithalle und Außenplatz 60 × 20 m, kostenlose Gruppenreitstunden.">
+  <PageHead
+    title="Pferdepension"
+    lead="Pensionsboxen mit Rundumversorgung und Extras: Unser Pensionsbetrieb bietet Boxen in Vollpension für Pferde und Ponys, auf einem historischen Gutshof in zentrumsnaher Lage."
+    photo={stallAussen}
+    alt="Ein Pferd schaut aus dem Außenfenster seiner Box"
+    focus="50% 35%"
+  >
+    <Fragment slot="actions">
+      <a class="act" href={`mailto:${club.mail}?subject=Anfrage%20Pensionsbox`}>Box anfragen <Icon name="mail" /></a>
+      <a class="tag" href={club.phone.href}><Icon name="phone" /> {club.phone.label}</a>
+    </Fragment>
+  </PageHead>
+
+  <section class="wrap section" aria-labelledby="leistungen-title">
+    <h2 id="leistungen-title" class="visually-hidden">Leistungen</h2>
+    <div class="plate-row">
+      <article class="plate">
+        <h3>Unterbringung und Versorgung</h3>
+        <ul class="list">
+          <li>große, überwiegend Fensterboxen oder Boxen mit „Ausblick“</li>
+          <li>3× täglich Futter (Heu, haferfreies Müsli und wahlweise Hafer) in hochwertiger Futterqualität</li>
+          <li>werktägliches Misten und Einstreu</li>
+          <li>Weide- und Paddockservice</li>
+        </ul>
+      </article>
+      <article class="plate">
+        <h3>Anlage und Umgebung</h3>
+        <ul class="list">
+          <li>60 × 20 m Reithalle und 60 × 20 m Außenplatz</li>
+          <li>Waschplatz und Solarium</li>
+          <li>Anbindung an das Aachener Reitwegenetz</li>
+          <li>historischer Gutshof in zentrumsnaher, gut erreichbarer Lage</li>
+        </ul>
+      </article>
+      <article class="plate">
+        <h3>Reitunterricht für Einstaller:innen</h3>
+        <ul class="list">
+          <li>kostenlose Teilnahme an den Gruppenreitstunden</li>
+          <li>vergünstigte Teilnahme für Reitbeteiligungen</li>
+          <li>spezielle kostenlose Förderstunden nur für Einstaller:innen</li>
+          <li>zusätzlich buchbar: Einzelunterricht Dressur, wöchentliche Springstunde</li>
+        </ul>
+      </article>
+      <article class="plate">
+        <h3>Sonstiges</h3>
+        <ul class="list">
+          <li>regelmäßige Lehrgänge, z. B. Wochenendlehrgänge Dressur, Ferienlehrgänge</li>
+          <li>spezielle Angebote für Kinder und Jugendliche, unterstützt durch unsere Jugendwartin</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="preise" aria-labelledby="preise-title">
+    <h2 id="preise-title" class="block-title">Preise</h2>
+    <p class="prose">Im Grundpreis enthalten ist 3× tägliches Füttern mit Heu bzw. Heulage sowie mit Müsli und Hafer. Services können (teilweise gestaffelt) hinzugebucht werden. Bei Buchung einer Spänebox sind 3 Ballen monatlich im Grundpreis enthalten.</p>
+    <div class="split" style="margin-top: 2rem">
+      <div class="plate table-scroll">
+        <table class="prices">
+          <caption>Grundpreis</caption>
+          <thead><tr><th scope="col">Box</th><th scope="col" class="num">pro Monat</th></tr></thead>
+          <tbody>
+            {boxes.map(([k, v]) => <tr><th scope="row">{k}</th><td class="num">{v}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="plate table-scroll">
+        <table class="prices">
+          <caption>Service</caption>
+          <thead><tr><th scope="col">Leistung</th><th scope="col" class="num">pro Monat</th></tr></thead>
+          <tbody>
+            {services.map(([k, v]) => <tr><th scope="row">{k}</th><td class="num">{v}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

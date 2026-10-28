@@ -1,0 +1,521 @@
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/atkinson-hyperlegible-next/400.css";
+@import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
+@import "@fontsource/atkinson-hyperlegible-next/700.css";
+
+:root {
+  /* Stallgasse: box-door paint, door frames, galvanized zinc, enamel plates */
+  --door: #1d3a2b;
+  --door-2: #244634;
+  --frame: #10251a;
+  --frame-2: #163021;
+  --zinc: #c3c9c8;
+  --enamel: #f4f5f1;
+  --enamel-2: #e6e9e3;
+  --plate-rule: #cfd4cd;
+  --ink: #121614;
+  --ink-2: #4a5650;
+  --moss: #a9bcae;
+  --rule-on-door: #3f5f4c;
+  /* Club yellow: only on things you can act on */
+  --yellow: #f2c200;
+  --yellow-hover: #ffd633;
+
+  --font-sign: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1440px;
+  --radius: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(4rem, 9vw, 8rem);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+  scrollbar-color: var(--rule-on-door) var(--frame);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--door);
+  color: var(--enamel);
+  font: 400 1.0625rem/1.6 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: var(--yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sign);
+  text-transform: uppercase;
+  line-height: 0.95;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(3rem, 1.4rem + 6.4vw, 6rem);
+  letter-spacing: -0.005em;
+}
+
+h2 {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+}
+
+h3 {
+  font-weight: 800;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  font: 700 1.1rem var(--font-sign);
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Sign tags: the small lettered plates used for actions and labels */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font: 600 1.05rem/1 var(--font-sign);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  padding: 0.7em 1em 0.65em;
+  border: 1.5px solid var(--rule-on-door);
+  border-radius: var(--radius);
+  color: var(--enamel);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+a.tag:hover {
+  border-color: var(--zinc);
+}
+
+.tag svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+}
+
+/* The only yellow thing: something you can act on */
+.act {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font: 700 1.15rem/1 var(--font-sign);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  padding: 0.85em 1.2em 0.8em;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 6px 16px -8px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.act:hover {
+  background: var(--yellow-hover);
+  transform: translateY(-1px);
+}
+
+.act:active {
+  transform: translateY(0);
+}
+
+.act svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+/* Enamel plate: the double rim of an enamel sign carries reading content */
+.plate {
+  background: var(--enamel);
+  color: var(--ink);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 3px var(--enamel),
+    inset 0 0 0 5px var(--ink),
+    0 2px 0 rgb(0 0 0 / 0.25),
+    0 18px 30px -18px rgb(0 0 0 / 0.55);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.plate a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.plate ::selection {
+  background: var(--door);
+  color: var(--enamel);
+}
+
+.plate :focus-visible {
+  outline-color: var(--door);
+}
+
+/* Fact rows: same anatomy everywhere (Alter · Wann · Kosten) */
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.9rem;
+  align-items: baseline;
+}
+
+.facts dt {
+  font: 600 0.95rem/1.3 var(--font-sign);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.facts dd {
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Price tables, set like a stable notice */
+.prices {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.prices caption {
+  text-align: left;
+  font: 800 1.6rem/1 var(--font-sign);
+  text-transform: uppercase;
+  padding-bottom: 0.75rem;
+}
+
+.prices th,
+.prices td {
+  text-align: left;
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1px solid var(--plate-rule);
+  vertical-align: baseline;
+}
+
+.prices thead th {
+  font: 600 0.95rem/1.2 var(--font-sign);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  border-bottom: 2px solid var(--ink);
+}
+
+.prices tbody th {
+  font-weight: 400;
+}
+
+.prices .num {
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 0;
+  font-weight: 700;
+}
+
+.prices thead .num {
+  font-weight: 600;
+}
+
+.prices tr.group th {
+  font: 800 1.2rem/1 var(--font-sign);
+  text-transform: uppercase;
+  padding-top: 1.4rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.fineprint {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* Running text on the door green */
+.prose {
+  max-width: 66ch;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: 2.2em;
+  margin-bottom: -0.2em;
+}
+
+.prose h2 {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+}
+
+.lead {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* Lists styled as nail-headed rows */
+.list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+/* Subpage building blocks */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.split > .prose + .plate {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.block-title {
+  margin-bottom: 1.5rem;
+}
+
+.plate h3 {
+  margin-bottom: 1rem;
+}
+
+.plate > * + * {
+  margin-top: 1rem;
+}
+
+.plate .list li::before {
+  background: var(--ink);
+}
+
+.plate-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.plate-row .plate {
+  display: flex;
+  flex-direction: column;
+}
+
+.plate-row .plate .facts {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.on-door-muted {
+  color: var(--moss);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split > .prose + .plate {
+    position: static;
+  }
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+/* Narrow screens: price rows stack, the amount sits right-aligned below */
+@media (max-width: 600px) {
+  .prices thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .prices tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 1px solid var(--plate-rule);
+    padding: 0.6rem 0;
+  }
+
+  .prices tr.group {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .prices th,
+  .prices td,
+  .prices tr.group th {
+    border: 0;
+    padding: 0;
+  }
+
+  .prices tr.group th {
+    padding-top: 1rem;
+  }
+
+  .prices .num {
+    text-align: right;
+    white-space: normal;
+  }
+
+  .prices td[data-label]::before {
+    content: attr(data-label) " ";
+    font: 600 0.85rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    margin-right: 0.4rem;
+  }
+}
+
+/* Bank details are set like a sign so they can be read out and copied */
+.iban {
+  font: 700 1.45rem/1.3 var(--font-sign);
+  letter-spacing: 0.06em;
+  user-select: all;
+}

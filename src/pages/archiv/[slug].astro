@@ -1,0 +1,153 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { Image } from "astro:assets";
+import Icon from "../../components/Icon.astro";
+import { club } from "../../data/site";
+import { formatDate, isoDate } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const news = await getCollection("news");
+  return news.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, topic, teaser, cover, image, imageAlt } = entry.data;
+---
+<Base title={title} description={teaser}>
+  <article class="wrap post">
+    <a class="back" href="/archiv"><Icon name="arrow" /> Stalltafel</a>
+    <header>
+      <h1>{title}</h1>
+      <p class="meta"><time datetime={isoDate(date)}>{formatDate(date)}</time> · {topic}</p>
+    </header>
+    {cover && !image && (
+      <figure class="post-cover">
+        <Image src={cover} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 900px) 52rem, 100vw" loading="eager" />
+      </figure>
+    )}
+    <div class="post-grid" class:list={[{ "has-image": image }]}>
+      <div class="plate post-body">
+        <Content />
+      </div>
+      {image && (
+        <figure class="post-image">
+          <a href={image} title="Bild in voller Größe öffnen"><img src={image} alt={imageAlt ?? ""} loading="lazy" /></a>
+        </figure>
+      )}
+    </div>
+    <div class="actions">
+      <a class="act" href={club.reitbuch} rel="noopener">Online-Reitbuch <Icon name="external" /></a>
+      <a class="tag" href={`mailto:${club.mail}`}><Icon name="mail" /> Fragen? Schreiben Sie uns</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post {
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: 700 1.05rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--moss);
+  }
+
+  .back :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    transform: scaleX(-1);
+  }
+
+  header {
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 1.6rem + 4.5vw, 5rem);
+    max-width: 18ch;
+  }
+
+  .meta {
+    margin-top: 1rem;
+    font: 600 1.1rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--moss);
+  }
+
+  .post-cover {
+    max-width: 52rem;
+    margin-bottom: 1.5rem;
+    border: 4px solid var(--frame);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .post-cover img {
+    width: 100%;
+    max-height: 32rem;
+    object-fit: cover;
+  }
+
+  .post-grid.has-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .post-body {
+    max-width: 52rem;
+    font-size: 1.1rem;
+  }
+
+  .post-body :global(> * + *) {
+    margin-top: 1em;
+  }
+
+  .post-body :global(h2) {
+    font-size: 1.9rem;
+    margin-top: 1.8em;
+  }
+
+  .post-body :global(ul) {
+    padding-left: 1.2rem;
+  }
+
+  .post-body :global(li + li) {
+    margin-top: 0.3rem;
+  }
+
+  .post-image {
+    border: 4px solid var(--frame);
+    border-radius: 3px;
+    background: var(--enamel);
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .post-image img {
+    width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    object-position: top;
+  }
+
+  @media (max-width: 900px) {
+    .post-grid.has-image {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .post-image {
+      position: static;
+    }
+  }
+</style>

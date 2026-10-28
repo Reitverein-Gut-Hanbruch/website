@@ -1,0 +1,624 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Door from "../components/Door.astro";
+import NoteList from "../components/NoteList.astro";
+import Icon from "../components/Icon.astro";
+import { offers, whoOptions } from "../data/offers";
+import { club, downloads } from "../data/site";
+
+import gutshof from "../assets/photos/gutshof-weiher.jpg";
+import obstwiese from "../assets/photos/weide-obstbaum.jpg";
+import reithalle from "../assets/photos/reithalle.jpg";
+import katze from "../assets/photos/katze.jpg";
+import schimmel from "../assets/photos/schimmel-fuchs.jpg";
+import weideHund from "../assets/photos/weide-hund.jpg";
+import stallAussen from "../assets/photos/stall-aussen.jpg";
+import katze2 from "../assets/photos/katze-2.jpg";
+import weide from "../assets/photos/weide.jpg";
+
+const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 4);
+
+const strip = [
+  { src: weide, alt: "Pferde auf der Sommerweide hinter dem Hof", caption: "Sommerweide" },
+  { src: reithalle, alt: "Zwei Ponys und ein Pferd in der Reithalle", caption: "Reithalle, 60 × 20 m" },
+  { src: katze, alt: "Getigerte Katze liegt auf einem Gitter vor der Stallwand", caption: "Stallkatze im Dienst" },
+  { src: schimmel, alt: "Ein Fuchs legt den Kopf auf den Rücken eines Schimmels", caption: "Auf der Koppel" },
+  { src: stallAussen, alt: "Ein Pferd schaut aus dem Außenfenster seiner Box", caption: "Fensterbox mit Ausblick" },
+  { src: weideHund, alt: "Ein dunkles Pferd und ein kleiner schwarzer Hund auf der Wiese", caption: "Weidegang" },
+  { src: obstwiese, alt: "Zwei Pferde grasen auf der Obstwiese", caption: "Obstwiese" },
+  { src: katze2, alt: "Katze faucht auf einer Pferdedecke", caption: "Die Decke ist besetzt" },
+];
+---
+<Base>
+  <section class="aisle-section" aria-labelledby="aisle-title">
+    <div class="wrap aisle-lead">
+      <h1 id="aisle-title">Pferdesport<br />auf dem <span class="hl">Gutshof</span>.</h1>
+      <fieldset class="who">
+        <legend>Für wen suchen Sie?</legend>
+        <div class="who-options">
+          <label><input type="radio" name="who" value="alle" checked /><span>Alle</span></label>
+          {whoOptions.map((o) => (
+            <label><input type="radio" name="who" value={o.id} /><span>{o.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <h2 class="visually-hidden">Unsere Angebote</h2>
+    <ul class="wrap aisle" aria-label="Unsere Angebote">
+      {offers.map((offer, i) => <Door offer={offer} eager={i < 6} />)}
+    </ul>
+    <p class="wrap aisle-status" aria-live="polite" data-summaries={JSON.stringify(Object.fromEntries(whoOptions.map((o) => [o.id, o.summary])))}></p>
+  </section>
+
+  <section class="section board-section" aria-labelledby="board-title">
+    <div class="wrap">
+      <div class="board plate">
+        <div class="board-head">
+          <h2 id="board-title">Stalltafel</h2>
+          <p>Aktuelles, Termine und Neuigkeiten aus dem Verein.</p>
+          <a class="board-all" href="/archiv">Alle Aushänge <Icon name="arrow" /></a>
+        </div>
+        <NoteList notes={news} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section hof" aria-labelledby="hof-title">
+    <div class="wrap hof-grid">
+      <figure class="hof-photo">
+        <Image src={gutshof} alt="Das historische Gutshaus von Gut Hanbruch spiegelt sich im Weiher" widths={[600, 900, 1300]} sizes="(min-width: 900px) 55vw, 100vw" />
+      </figure>
+      <div class="hof-text">
+        <h2 id="hof-title">Ein Gutshof im Aachener Süden</h2>
+        <p class="lead">Der Reitverein Gut Hanbruch ist ein gemeinnütziger Verein. Unser Ziel ist die Förderung des Reitsports und besonders der Jugend. Auf Gut Hanbruch finden Kinder, Jugendliche und Erwachsene ein Stück Natur und Heimat.</p>
+        <dl class="tally plate">
+          <div><dt>Gegründet</dt><dd>1969</dd></div>
+          <div><dt>Auf Gut Hanbruch seit</dt><dd>1975</dd></div>
+          <div><dt>Vereinseigene Schulpferde</dt><dd>8</dd></div>
+          <div><dt>Pensionsboxen</dt><dd>rund 30</dd></div>
+          <div><dt>Reithalle</dt><dd>60 × 20 m</dd></div>
+          <div><dt>Außenplatz</dt><dd>60 × 20 m</dd></div>
+        </dl>
+        <p>Direkt angebunden an das Aachener Reitwegenetz und den Stadtwald, zentrumsnah und gut erreichbar.</p>
+        <a class="tag" href="/verein">Mehr über den Verein <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip-section" aria-label="Bilder vom Hof">
+    <div class="wrap strip-controls">
+      <button type="button" class="tag strip-btn" data-dir="-1" aria-label="Vorherige Bilder"><Icon name="arrow" class="flip" /></button>
+      <button type="button" class="tag strip-btn" data-dir="1" aria-label="Nächste Bilder"><Icon name="arrow" /></button>
+    </div>
+    <ul class="strip" tabindex="0" aria-label="Bilder vom Hof, seitlich scrollbar">
+      {strip.map((s) => (
+        <li>
+          <figure>
+            <Image src={s.src} alt={s.alt} widths={[400, 640]} sizes="(min-width: 760px) 26rem, 75vw" />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section join" aria-labelledby="join-title">
+    <div class="wrap join-grid">
+      <div class="join-member plate">
+        <h2 id="join-title">Mitglied werden</h2>
+        <p>Den Mitgliedern steht die Reitanlage für den Pferdesport zur Verfügung. Für den Unterricht auf unseren Schulpferden ist die Mitgliedschaft aus Versicherungsgründen Voraussetzung.</p>
+        <dl class="facts">
+          <dt>Erwachsene</dt><dd>130 € im Jahr</dd>
+          <dt>Jugendliche</dt><dd>70 € im Jahr</dd>
+          <dt>Familie</dt><dd>195 € im Jahr</dd>
+          <dt>Probe</dt><dd>3 Monate ab 17,50 €</dd>
+        </dl>
+        <div class="join-actions">
+          <a class="act" href={downloads.antrag} download>Mitgliedsantrag <Icon name="download" /></a>
+          <a class="text-link" href="/verein#mitgliedschaft">Alle Beiträge</a>
+        </div>
+      </div>
+      <div class="join-support">
+        <h2>Den Verein unterstützen</h2>
+        <p class="lead">Als gemeinnütziger Verein sind wir auf Unterstützung angewiesen. Gerade bauen wir unser ehemaliges Vereinsrestaurant zu einem Multifunktionsraum für Gemeinschaft, Sport und Lernen um.</p>
+        <p>Spendenkonto bei der {club.bank}<br /><span class="iban">{club.iban}</span></p>
+        <div class="join-actions">
+          <a class="act" href="/unterstuetzung">Spenden &amp; Sponsoring <Icon name="heart" /></a>
+          <a class="text-link" href="/archiv/sponsoring">Zum Projekt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const strip = document.querySelector<HTMLElement>(".strip");
+  document.querySelectorAll<HTMLButtonElement>(".strip-btn").forEach((btn) =>
+    btn.addEventListener("click", () => strip?.scrollBy({ left: Number(btn.dataset.dir) * strip.clientWidth * 0.8, behavior: "smooth" })),
+  );
+
+  const section = document.querySelector<HTMLElement>(".aisle-section");
+  const status = section?.querySelector<HTMLElement>(".aisle-status");
+  const summaries = JSON.parse(status?.dataset.summaries ?? "{}");
+  section?.addEventListener("change", (e) => {
+    const value = (e.target as HTMLInputElement).value;
+    if (!status) return;
+    const count = section.querySelectorAll(`.door[data-who~="${value}"]`).length;
+    status.textContent = value === "alle" ? "" : `${summaries[value]}: ${count} passende Angebote vorne.`;
+    section.querySelector(".aisle")?.scrollTo({ left: 0, behavior: "smooth" });
+  });
+
+  // Animate the doors to their new places in the aisle (FLIP)
+  const doors = [...(section?.querySelectorAll<HTMLElement>(".door") ?? [])];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let before = new Map<HTMLElement, DOMRect>();
+  section?.addEventListener("pointerdown", () => (before = new Map(doors.map((d) => [d, d.getBoundingClientRect()]))), true);
+  section?.addEventListener("keydown", () => (before = new Map(doors.map((d) => [d, d.getBoundingClientRect()]))), true);
+  section?.addEventListener("change", () => {
+    if (reduceMotion.matches) return;
+    doors.forEach((d, i) => {
+      const from = before.get(d);
+      if (!from) return;
+      const to = d.getBoundingClientRect();
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      if (!dx && !dy) return;
+      d.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+        duration: 650,
+        delay: i * 25,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "backwards",
+      });
+    });
+  });
+</script>
+
+<style>
+  .aisle-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+
+  .aisle-lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  /* The club's name-giver in club yellow: the one decorative yellow on the site */
+  .hl {
+    color: var(--yellow);
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 1.6rem + 6vw, 6rem);
+    line-height: 0.88;
+  }
+
+  .who {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .who legend {
+    font: 600 1rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--moss);
+    margin-bottom: 0.7rem;
+  }
+
+  .who-options {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1.5px solid var(--zinc);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .who label {
+    position: relative;
+    flex: 1 1 auto;
+    cursor: pointer;
+  }
+
+  .who label + label {
+    border-left: 1.5px solid var(--zinc);
+  }
+
+  .who input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .who span {
+    display: block;
+    text-align: center;
+    white-space: nowrap;
+    font: 600 1.3rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1.25rem 0.8rem;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  .who label:hover span {
+    background: var(--door-2);
+  }
+
+  .who input:checked + span {
+    background: var(--enamel);
+    color: var(--ink);
+  }
+
+  .who input:focus-visible + span {
+    outline: 3px solid var(--yellow);
+    outline-offset: -5px;
+  }
+
+  .aisle {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.6vw, 2.5rem);
+    padding-block: 0.5rem 0;
+    --door-top: clamp(12rem, 30vh, 17rem);
+  }
+
+  /* Chosen audience: matching doors step forward to the front of the aisle, the rest fall back */
+  .aisle-section:has(input[value="kind"]:checked) :global(.door:not([data-who~="kind"])),
+  .aisle-section:has(input[value="ich"]:checked) :global(.door:not([data-who~="ich"])),
+  .aisle-section:has(input[value="pferd"]:checked) :global(.door:not([data-who~="pferd"])) {
+    order: 1;
+  }
+
+  /* Non-matching doors: the photo fades, the plate text keeps full contrast */
+  .aisle-section:has(input[value="kind"]:checked) :global(.door:not([data-who~="kind"]):not(:hover):not(:focus-within) img),
+  .aisle-section:has(input[value="ich"]:checked) :global(.door:not([data-who~="ich"]):not(:hover):not(:focus-within) img),
+  .aisle-section:has(input[value="pferd"]:checked) :global(.door:not([data-who~="pferd"]):not(:hover):not(:focus-within) img) {
+    opacity: 0.3;
+    filter: grayscale(1);
+  }
+
+  .aisle-section:has(input[value="kind"]:checked) :global(.door:not([data-who~="kind"])),
+  .aisle-section:has(input[value="ich"]:checked) :global(.door:not([data-who~="ich"])),
+  .aisle-section:has(input[value="pferd"]:checked) :global(.door:not([data-who~="pferd"])) {
+    background: var(--enamel-2);
+    box-shadow: none;
+  }
+
+  .aisle-section:has(input[value="kind"]:checked) :global(.door[data-who~="kind"]),
+  .aisle-section:has(input[value="ich"]:checked) :global(.door[data-who~="ich"]),
+  .aisle-section:has(input[value="pferd"]:checked) :global(.door[data-who~="pferd"]) {
+    translate: 0 -6px;
+    box-shadow: 0 0 0 4px var(--door), 0 0 0 6px var(--enamel), 0 26px 36px -20px rgb(0 0 0 / 0.8);
+  }
+
+  /* Yellow never dims: a faded door hides its booking tag */
+  .aisle-section:has(input[value="kind"]:checked) :global(.door:not([data-who~="kind"]):not(:hover):not(:focus-within) .door-book),
+  .aisle-section:has(input[value="ich"]:checked) :global(.door:not([data-who~="ich"]):not(:hover):not(:focus-within) .door-book),
+  .aisle-section:has(input[value="pferd"]:checked) :global(.door:not([data-who~="pferd"]):not(:hover):not(:focus-within) .door-book) {
+    visibility: hidden;
+  }
+
+  .aisle-status {
+    min-height: 1.6em;
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--moss);
+  }
+
+  /* Stalltafel */
+  .board {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1fr) 2.6fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .board-head h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .board-head p {
+    color: var(--ink-2);
+    max-width: 22ch;
+  }
+
+  .board-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font: 700 1.1rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.2rem;
+  }
+
+  .board-all :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Der Hof */
+  .hof-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .hof-photo {
+    border: 4px solid var(--frame);
+    border-radius: 3px;
+    overflow: hidden;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .hof-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .hof-text > * + * {
+    margin-top: 1.5rem;
+  }
+
+  .hof-text h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .tally {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0.5rem 1.5rem;
+  }
+
+  .tally div {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--plate-rule);
+  }
+
+  .tally div:nth-child(odd) {
+    padding-right: 1rem;
+  }
+
+  .tally div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .tally dt {
+    font: 600 0.85rem/1.2 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+
+  .tally dd {
+    margin: 0.2rem 0 0;
+    font: 800 clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem)/1 var(--font-sign);
+  }
+
+  /* Strip */
+  .strip-section {
+    padding-block: var(--space-6);
+    padding-top: 0;
+  }
+
+  .strip-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .strip-btn {
+    background: none;
+    cursor: pointer;
+    padding: 0.65em 0.8em;
+  }
+
+  .strip-btn:hover {
+    border-color: var(--zinc);
+  }
+
+  .strip-btn :global(.flip) {
+    transform: scaleX(-1);
+  }
+
+  .strip {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    padding: 0.25rem var(--gutter) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+
+  .strip:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .strip li {
+    flex: none;
+    width: min(75vw, 26rem);
+    scroll-snap-align: start;
+  }
+
+  .strip li:nth-child(even) {
+    margin-top: 3rem;
+  }
+
+  .strip img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 4px solid var(--frame);
+    border-radius: 3px;
+  }
+
+  .strip figcaption {
+    margin-top: 0.6rem;
+    font: 600 1rem/1.2 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--moss);
+  }
+
+  /* Mitmachen */
+  .join-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .join-member > * + *,
+  .join-support > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .join-member .facts {
+    grid-template-columns: auto 1fr;
+    font-size: 1.05rem;
+  }
+
+  .join-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .text-link {
+    font: 700 1.1rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+
+  @media (max-width: 1199px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .board-head h2 {
+      margin-bottom: 0;
+    }
+
+    .board-head p {
+      max-width: none;
+    }
+
+    .board-all {
+      margin-top: 0;
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .board,
+    .hof-grid,
+    .join-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hof-photo {
+      position: static;
+    }
+
+    .hof-photo img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .aisle {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      /* Room for the highlight ring so the scroller never clips it */
+      padding-block: 0.6rem 1rem;
+      margin-top: -0.6rem;
+      --door-top: 13rem;
+    }
+
+    .aisle :global(.door) {
+      flex: none;
+      width: 72vw;
+      max-width: 20rem;
+      scroll-snap-align: start;
+    }
+
+    /* No lift on phones: the ring alone marks the matching doors */
+    .aisle-section:has(input[value="kind"]:checked) :global(.door[data-who~="kind"]),
+    .aisle-section:has(input[value="ich"]:checked) :global(.door[data-who~="ich"]),
+    .aisle-section:has(input[value="pferd"]:checked) :global(.door[data-who~="pferd"]) {
+      translate: none;
+    }
+
+    .aisle-lead {
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .who {
+      width: 100%;
+    }
+
+    .who legend {
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .who-options {
+      flex-wrap: nowrap;
+    }
+
+    .who label {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+    }
+
+    .who span {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      white-space: normal;
+      padding: 0.6rem 0.45rem 0.55rem;
+    }
+
+    .tally dd {
+      font-size: 1.8rem;
+    }
+  }
+</style>
