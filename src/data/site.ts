@@ -1,3 +1,5 @@
+import { url } from "../lib/url";
+
 export const club = {
   name: "Reitverein Gut Hanbruch e.V.",
   short: "RV Gut Hanbruch",
@@ -16,15 +18,15 @@ export const club = {
 };
 
 export const nav = [
-  { href: "/unterricht", label: "Unterricht" },
-  { href: "/pension", label: "Pension" },
-  { href: "/verein", label: "Verein" },
-  { href: "/archiv", label: "Aktuelles" },
-  { href: "/unterstuetzung", label: "Unterstützen" },
+  { href: url("/unterricht"), label: "Unterricht" },
+  { href: url("/pension"), label: "Pension" },
+  { href: url("/verein"), label: "Verein" },
+  { href: url("/archiv"), label: "Aktuelles" },
+  { href: url("/unterstuetzung"), label: "Unterstützen" },
 ];
 
 export const downloads = {
-  satzung: "/downloads/Satzung_Hanbruch_Mrz_2026.pdf",
-  antrag: "/downloads/Aufnahmeantrag_Infos_Mitglieder_RV_Gut_Hanbruch_2020.pdf",
-  elterninfo: "/downloads/Elterninfo_05_2024.pdf",
+  satzung: url("/downloads/Satzung_Hanbruch_Mrz_2026.pdf"),
+  antrag: url("/downloads/Aufnahmeantrag_Infos_Mitglieder_RV_Gut_Hanbruch_2020.pdf"),
+  elterninfo: url("/downloads/Elterninfo_05_2024.pdf"),
 };

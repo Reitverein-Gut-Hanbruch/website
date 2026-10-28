@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import { url } from "../lib/url";
 import haflinger from "../assets/photos/haflinger.jpg";
 import ferienkurse from "../assets/photos/ferienkurse.jpg";
 import voltigieren from "../assets/photos/voltigieren.jpg";
@@ -30,7 +31,7 @@ export const whoOptions: { id: Who; label: string; summary: string }[] = [
 export const offers: Offer[] = [
   {
     title: "Ponyclub",
-    href: "/unterricht#ponyclub",
+    href: url("/unterricht#ponyclub"),
     book: true,
     who: ["kind"],
     photo: haflinger,
@@ -44,7 +45,7 @@ export const offers: Offer[] = [
   },
   {
     title: "Ferienkurse",
-    href: "/unterricht#ferien",
+    href: url("/unterricht#ferien"),
     book: true,
     who: ["kind"],
     photo: ferienkurse,
@@ -58,7 +59,7 @@ export const offers: Offer[] = [
   },
   {
     title: "Voltigieren",
-    href: "/unterricht#voltigieren",
+    href: url("/unterricht#voltigieren"),
     who: ["kind", "ich"],
     photo: voltigieren,
     alt: "Eine Voltigiererin kniet mit ausgebreiteten Armen auf einem Pferd an der Longe",
@@ -71,7 +72,7 @@ export const offers: Offer[] = [
   },
   {
     title: "Reitunterricht",
-    href: "/unterricht#reiten",
+    href: url("/unterricht#reiten"),
     who: ["kind", "ich", "pferd"],
     photo: dressur,
     alt: "Eine Reiterin auf einem Rappen trabt auf dem Außenplatz",
@@ -84,7 +85,7 @@ export const offers: Offer[] = [
   },
   {
     title: "Ausritte & Lehrgänge",
-    href: "/unterricht#ausritte",
+    href: url("/unterricht#ausritte"),
     who: ["ich", "pferd"],
     photo: herbst,
     alt: "Ein dunkles Pferd steht im Herbstlaub vor gelben Bäumen",
@@ -97,7 +98,7 @@ export const offers: Offer[] = [
   },
   {
     title: "Pferdepension",
-    href: "/pension",
+    href: url("/pension"),
     who: ["pferd"],
     photo: stallTuer,
     alt: "Ein Pferd mit heller Mähne schaut aus seiner Box",

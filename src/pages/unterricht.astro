@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import Icon from "../components/Icon.astro";
@@ -80,7 +81,7 @@ import dressur from "../assets/photos/dressur.jpg";
 
   <section class="wrap section" id="ponyclub" aria-labelledby="kinder-title">
     <h2 id="kinder-title" class="block-title">Für Kinder: Ponyclub und Ferienkurse</h2>
-    <p class="lead prose" id="ferien">Prinz, Fritzi und ihre Freunde freuen sich auf euch. Die Kurse für Kinder werden über das Online-Reitbuch gebucht; neue Termine stehen immer zuerst auf der <a href="/archiv">Stalltafel</a>.</p>
+    <p class="lead prose" id="ferien">Prinz, Fritzi und ihre Freunde freuen sich auf euch. Die Kurse für Kinder werden über das Online-Reitbuch gebucht; neue Termine stehen immer zuerst auf der <a href={url("/archiv")}>Stalltafel</a>.</p>
     <div class="plate-row" style="margin-top: 2rem">
       <article class="plate">
         <h3>Ponyclub</h3>
@@ -121,7 +122,7 @@ import dressur from "../assets/photos/dressur.jpg";
     <div class="actions">
       <a class="act" href={club.reitbuch} rel="noopener">Kurse buchen <Icon name="external" /></a>
       <a class="tag" href={downloads.elterninfo} download><Icon name="download" /> Elterninformation (PDF)</a>
-      <a class="tag" href="/archiv/sommerferien"><Icon name="calendar" /> Sommerprogramm 2026</a>
+      <a class="tag" href={url("/archiv/sommerferien")}><Icon name="calendar" /> Sommerprogramm 2026</a>
     </div>
   </section>
 
@@ -130,7 +131,7 @@ import dressur from "../assets/photos/dressur.jpg";
       <div class="prose">
         <h2 id="preise-title" class="block-title">Preise</h2>
         <p>Die aufgeführten Preise gelten für Mitglieder des Vereins. Eine Mitgliedschaft ist aus Versicherungsgründen für die Teilnahme am Unterricht notwendig.</p>
-        <p><a href="/verein#mitgliedschaft">Mitgliedschaft und Beiträge</a></p>
+        <p><a href={url("/verein#mitgliedschaft")}>Mitgliedschaft und Beiträge</a></p>
       </div>
       <div class="plate table-scroll">
         <table class="prices">

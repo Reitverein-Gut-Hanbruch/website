@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
@@ -19,7 +20,7 @@ import stawag from "../assets/stawag.png";
     <div class="prose">
       <h2 id="spenden-title" class="block-title">Spenden</h2>
       <p>Möchten Sie uns durch Spenden unterstützen? Dann freuen wir uns über jeden Betrag, der auf unser Spendenkonto eingeht, und stellen auf Nachfrage gerne eine Spendenbescheinigung aus.</p>
-      <p>Über besondere Projekte informieren wir auf der <a href="/archiv">Stalltafel</a> oder auf Instagram: <a href={club.instagram} rel="noopener">instagram.com/rvhanbruch</a>. Aktuell sammeln wir für den <a href="/archiv/sponsoring">Multifunktionsraum für alle</a>.</p>
+      <p>Über besondere Projekte informieren wir auf der <a href={url("/archiv")}>Stalltafel</a> oder auf Instagram: <a href={club.instagram} rel="noopener">instagram.com/rvhanbruch</a>. Aktuell sammeln wir für den <a href={url("/archiv/sponsoring")}>Multifunktionsraum für alle</a>.</p>
       <p>Vielen Dank für Ihre Unterstützung!</p>
     </div>
     <div class="plate donate">

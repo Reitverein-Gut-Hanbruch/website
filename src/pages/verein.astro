@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import Icon from "../components/Icon.astro";
@@ -25,8 +26,8 @@ import gutshof from "../assets/photos/gutshof-weiher.jpg";
     </div>
     <dl class="plate facts steckbrief">
       <dt>Gegründet</dt><dd>1969, auf Gut Hanbruch ansässig seit 1975</dd>
-      <dt>Schulbetrieb</dt><dd><a href="/unterricht">Unterricht im Reiten und Voltigieren</a> auf aktuell acht vereinseigenen Schulpferden</dd>
-      <dt>Pferdepension</dt><dd><a href="/pension">Vermietung von insgesamt rund 30 großen Boxen</a>, überwiegend Fensterboxen, mit Rundumversorgung</dd>
+      <dt>Schulbetrieb</dt><dd><a href={url("/unterricht")}>Unterricht im Reiten und Voltigieren</a> auf aktuell acht vereinseigenen Schulpferden</dd>
+      <dt>Pferdepension</dt><dd><a href={url("/pension")}>Vermietung von insgesamt rund 30 großen Boxen</a>, überwiegend Fensterboxen, mit Rundumversorgung</dd>
     </dl>
   </section>
 

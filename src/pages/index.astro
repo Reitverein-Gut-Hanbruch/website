@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
@@ -59,7 +60,7 @@ const strip = [
         <div class="board-head">
           <h2 id="board-title">Stalltafel</h2>
           <p>Aktuelles, Termine und Neuigkeiten aus dem Verein.</p>
-          <a class="board-all" href="/archiv">Alle Aushänge <Icon name="arrow" /></a>
+          <a class="board-all" href={url("/archiv")}>Alle Aushänge <Icon name="arrow" /></a>
         </div>
         <NoteList notes={news} />
       </div>
@@ -83,7 +84,7 @@ const strip = [
           <div><dt>Außenplatz</dt><dd>60 × 20 m</dd></div>
         </dl>
         <p>Direkt angebunden an das Aachener Reitwegenetz und den Stadtwald, zentrumsnah und gut erreichbar.</p>
-        <a class="tag" href="/verein">Mehr über den Verein <Icon name="arrow" /></a>
+        <a class="tag" href={url("/verein")}>Mehr über den Verein <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -118,7 +119,7 @@ const strip = [
         </dl>
         <div class="join-actions">
           <a class="act" href={downloads.antrag} download>Mitgliedsantrag <Icon name="download" /></a>
-          <a class="text-link" href="/verein#mitgliedschaft">Alle Beiträge</a>
+          <a class="text-link" href={url("/verein#mitgliedschaft")}>Alle Beiträge</a>
         </div>
       </div>
       <div class="join-support">
@@ -126,8 +127,8 @@ const strip = [
         <p class="lead">Als gemeinnütziger Verein sind wir auf Unterstützung angewiesen. Gerade bauen wir unser ehemaliges Vereinsrestaurant zu einem Multifunktionsraum für Gemeinschaft, Sport und Lernen um.</p>
         <p>Spendenkonto bei der {club.bank}<br /><span class="iban">{club.iban}</span></p>
         <div class="join-actions">
-          <a class="act" href="/unterstuetzung">Spenden &amp; Sponsoring <Icon name="heart" /></a>
-          <a class="text-link" href="/archiv/sponsoring">Zum Projekt</a>
+          <a class="act" href={url("/unterstuetzung")}>Spenden &amp; Sponsoring <Icon name="heart" /></a>
+          <a class="text-link" href={url("/archiv/sponsoring")}>Zum Projekt</a>
         </div>
       </div>
     </div>

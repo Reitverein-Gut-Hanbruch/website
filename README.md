@@ -12,6 +12,11 @@ npm run build    # erzeugt dist/
 
 Node 18.20+, 20.3+ oder 22+.
 
+## Veröffentlichen
+
+- **GitHub Pages (Vorschau):** Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie unter `https://zsoerenm.github.io/reitverein-gut-hanbruch/`. Wird in den Pages-Einstellungen eine eigene Domain eingetragen, baut der Workflow automatisch für diese Domain.
+- **IONOS:** `npm run build` (ohne weitere Einstellungen, baut für `https://reitverein-gut-hanbruch.de`) und den Inhalt von `dist/` hochladen.
+
 ## Neuen Aushang (Aktuelles) anlegen
 
 1. Neue Datei in `src/content/news/`, z. B. `hoffest-2027.md`. Der Dateiname wird zur Adresse: `/archiv/hoffest-2027`.

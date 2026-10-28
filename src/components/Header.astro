@@ -1,14 +1,18 @@
 ---
+import { sitePath, url } from "../lib/url";
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import Icon from "./Icon.astro";
 import { club, nav } from "../data/site";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const path = sitePath(Astro.url.pathname);
+const isCurrent = (href: string) => {
+  const target = sitePath(href);
+  return path === target || path.startsWith(target + "/");
+};
 ---
 <header class="site-header wrap">
-  <a class="brand" href="/">
+  <a class="brand" href={url("/")}>
     <Image src={logo} alt="" width={64} height={71} loading="eager" />
     <span class="brand-text">
       <span class="brand-name">{club.name}</span>
@@ -29,7 +33,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     <summary class="tag" aria-label="Menü"><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span>Menü</span></summary>
     <nav aria-label="Hauptnavigation">
       <ul>
-        <li><a href="/" aria-current={path === "/" ? "page" : undefined}>Start</a></li>
+        <li><a href={url("/")} aria-current={path === "/" ? "page" : undefined}>Start</a></li>
         {nav.map((item) => (
           <li><a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
         ))}

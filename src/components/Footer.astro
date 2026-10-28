@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import Icon from "./Icon.astro";
@@ -46,9 +47,9 @@ const year = new Date().getFullYear();
 
   <div class="wrap base">
     <nav aria-label="Fußnavigation">
-      <a href="/">Start</a>
+      <a href={url("/")}>Start</a>
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a href="/rechtliches">Impressum &amp; Datenschutz</a>
+      <a href={url("/rechtliches")}>Impressum &amp; Datenschutz</a>
     </nav>
     <p>© {year} {club.name} · gemeinnütziger Verein</p>
   </div>

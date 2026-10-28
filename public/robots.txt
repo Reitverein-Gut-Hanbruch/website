@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://reitverein-gut-hanbruch.de/sitemap-index.xml
