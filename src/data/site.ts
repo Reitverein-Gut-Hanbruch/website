@@ -6,8 +6,7 @@ export const club = {
   tagline: "Reitschule und Pensionsstall im Aachener Süden",
   street: "Hanbrucher Weg 1",
   city: "52074 Aachen",
-  phone: { label: "+49 241 77337", href: "tel:+4924177337" },
-  teacherPhone: { label: "+49 160 92630904", href: "tel:+4916092630904" },
+  phone: { label: "+49 160 92630904", href: "tel:+4916092630904" },
   mail: "buero@reitverein-gut-hanbruch.de",
   instagram: "https://www.instagram.com/rvhanbruch/",
   reitbuch: "https://rv-gut-hanbruch.reitbuch.com/course.php",
@@ -27,6 +26,6 @@ export const nav = [
 
 export const downloads = {
   satzung: url("/downloads/Satzung_Hanbruch_Mrz_2026.pdf"),
-  antrag: url("/downloads/Aufnahmeantrag_Infos_Mitglieder_RV_Gut_Hanbruch_2020.pdf"),
+  antrag: url("/downloads/Aufnahmeantrag_Infos_Mitglieder_RV_Gut_Hanbruch_2026.pdf"),
   elterninfo: url("/downloads/Elterninfo_05_2024.pdf"),
 };
