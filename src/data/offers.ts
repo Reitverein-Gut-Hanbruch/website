@@ -62,8 +62,8 @@ export const offers: Offer[] = [
     href: url("/unterricht#voltigieren"),
     who: ["kind", "ich"],
     photo: voltigieren,
-    alt: "Eine Voltigiererin kniet mit ausgebreiteten Armen auf einem Pferd an der Longe",
-    focus: "68% 40%",
+    alt: "Ein Mädchen im Voltigieranzug turnt auf dem Rücken eines schwarzen Pferdes, die Hände an den Griffen des Voltigiergurts",
+    focus: "50% 45%",
     facts: [
       ["Für", "Einstieg bis Turnier"],
       ["Training", "zwei Gruppen"],
