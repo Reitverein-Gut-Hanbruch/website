@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: Astro (static output). Fast, cheap to host on the existing IONOS webspace, news (Aktuelles) kept as Markdown content files so new posts need no HTML editing.
+delegated: Astro (static output). Fast, hosted free on GitHub Pages, news (Aktuelles) kept as Markdown content files so new posts need no HTML editing.
 
 ## Users
 
@@ -32,7 +32,7 @@ A non-profit club, not a commercial riding business: youth promotion is anchored
 - Course and lesson booking happens on the external Online-Reitbuch: https://rv-gut-hanbruch.reitbuch.com/course.php (must stay).
 - Contact: Hanbrucher Weg 1, 52074 Aachen · Tel. +49 241 77337 · Reitlehrerbüro +49 160 92630904 · buero@reitverein-gut-hanbruch.de · Instagram instagram.com/rvhanbruch
 - News posts (Aktuelles) are added several times a year by volunteers; old posts stay accessible as an archive.
-- Hosting: IONOS SE (per Datenschutzhinweise).
+- Hosting: GitHub Pages, deployed from `main` by `.github/workflows/deploy.yml`. IONOS only holds the domain.
 
 ## Capabilities and Constraints
 

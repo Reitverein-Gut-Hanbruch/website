@@ -34,7 +34,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # e.g. https://zsoerenm.github.io + /reitverein-gut-hanbruch, or a custom domain with an empty path
+          # e.g. https://reitverein-gut-hanbruch.github.io + /website, or a custom domain with an empty path
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
 
