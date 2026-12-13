@@ -111,31 +111,39 @@ const { offer, eager = false } = Astro.props;
     outline-offset: 4px;
   }
 
+  /* Fact rows: term left, value right, a hairline between rows */
   .door-plate .facts {
-    font-size: 0.95rem;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    font-size: 1rem;
+    grid-template-columns: minmax(3.6rem, auto) minmax(0, 1fr);
+    gap: 0 0.9rem;
+  }
+
+  .door-plate .facts dt,
+  .door-plate .facts dd {
+    padding-block: 0.4rem;
+    border-top: 1px solid var(--plate-rule);
   }
 
   .door-plate .facts dt {
-    font-size: 0.8rem;
-    margin-top: 0.35rem;
+    font-size: 0.85rem;
   }
 
-  /* Wide doors: the three facts sit side by side */
-  @container (min-width: 21rem) {
+  @container (max-width: 15rem) {
     .door-plate .facts {
-      grid-template-rows: auto auto;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      gap: 0.15rem 1rem;
-      font-size: 1rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .door-plate .facts dd {
+      border-top: 0;
+      padding-top: 0;
     }
 
     .door-plate .facts dt {
-      margin-top: 0;
+      padding-bottom: 0;
     }
+  }
 
+  @container (min-width: 15rem) {
     .door-plate .door-actions {
       flex-direction: row;
       min-height: 2.25rem;
@@ -151,6 +159,7 @@ const { offer, eager = false } = Astro.props;
   .door-actions {
     margin-top: auto;
     padding-top: 0.9rem;
+    border-top: 1px solid var(--plate-rule);
     display: flex;
     flex-direction: column;
     align-items: flex-start;

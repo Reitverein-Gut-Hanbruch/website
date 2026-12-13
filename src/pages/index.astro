@@ -8,6 +8,7 @@ import NoteList from "../components/NoteList.astro";
 import Icon from "../components/Icon.astro";
 import { offers, whoOptions } from "../data/offers";
 import { club, downloads } from "../data/site";
+import { formatDate, isoDate } from "../lib/format";
 
 import gutshof from "../assets/photos/gutshof-weiher.jpg";
 import obstwiese from "../assets/photos/weide-obstbaum.jpg";
@@ -20,6 +21,7 @@ import katze2 from "../assets/photos/katze-2.jpg";
 import weide from "../assets/photos/weide.jpg";
 
 const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 4);
+const [lead, ...more] = news;
 
 const strip = [
   { src: weide, alt: "Pferde auf der Sommerweide hinter dem Hof", caption: "Sommerweide" },
@@ -36,15 +38,17 @@ const strip = [
   <section class="aisle-section" aria-labelledby="aisle-title">
     <div class="wrap aisle-lead">
       <h1 id="aisle-title">Pferdesport<br />auf dem <span class="hl">Gutshof</span>.</h1>
-      <fieldset class="who">
-        <legend>Für wen suchen Sie?</legend>
-        <div class="who-options">
-          <label><input type="radio" name="who" value="alle" checked /><span>Alle</span></label>
-          {whoOptions.map((o) => (
-            <label><input type="radio" name="who" value={o.id} /><span>{o.label}</span></label>
-          ))}
-        </div>
-      </fieldset>
+      <div class="aisle-side">
+        <fieldset class="who">
+          <legend>Für wen suchen Sie?</legend>
+          <div class="who-options">
+            <label><input type="radio" name="who" value="alle" checked /><span>Alle</span></label>
+            {whoOptions.map((o) => (
+              <label><input type="radio" name="who" value={o.id} /><span>{o.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
     </div>
 
     <h2 class="visually-hidden">Unsere Angebote</h2>
@@ -62,7 +66,20 @@ const strip = [
           <p>Aktuelles, Termine und Neuigkeiten aus dem Verein.</p>
           <a class="board-all" href={url("/archiv")}>Alle Aushänge <Icon name="arrow" /></a>
         </div>
-        <NoteList notes={news} />
+        {lead && (
+          <a class="board-lead" href={url(`/archiv/${lead.id}`)}>
+            {lead.data.cover && (
+              <span class="board-lead-photo">
+                <Image src={lead.data.cover} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1200px) 38vw, 90vw" />
+              </span>
+            )}
+            <span class="board-lead-meta"><time datetime={isoDate(lead.data.date)}>{formatDate(lead.data.date)}</time> · {lead.data.topic}</span>
+            <strong>{lead.data.title}</strong>
+            <span class="board-lead-teaser">{lead.data.teaser}</span>
+            <span class="board-lead-go">Weiterlesen <Icon name="arrow" /></span>
+          </a>
+        )}
+        <NoteList notes={more} />
       </div>
     </div>
   </section>
@@ -75,7 +92,7 @@ const strip = [
       <div class="hof-text">
         <h2 id="hof-title">Ein Gutshof im Aachener Süden</h2>
         <p class="lead">Der Reitverein Gut Hanbruch ist ein gemeinnütziger Verein. Unser Ziel ist die Förderung des Reitsports und besonders der Jugend. Auf Gut Hanbruch finden Kinder, Jugendliche und Erwachsene ein Stück Natur und Heimat.</p>
-        <dl class="tally plate">
+        <dl class="tally">
           <div><dt>Gegründet</dt><dd>1969</dd></div>
           <div><dt>Auf Gut Hanbruch seit</dt><dd>1975</dd></div>
           <div><dt>Vereinseigene Schulpferde</dt><dd>8</dd></div>
@@ -201,10 +218,42 @@ const strip = [
     line-height: 0.88;
   }
 
+  .aisle-side {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+    max-width: 30.5rem;
+  }
+
   .who {
     border: 0;
     padding: 0;
     min-width: 0;
+  }
+
+  /* The doors swing in one after another when the aisle first shows */
+  @media (prefers-reduced-motion: no-preference) {
+    .aisle :global(.door) {
+      animation: door-in 0.9s var(--ease-out) backwards;
+    }
+
+    .aisle :global(.door:nth-child(2)) { animation-delay: 70ms; }
+    .aisle :global(.door:nth-child(3)) { animation-delay: 140ms; }
+    .aisle :global(.door:nth-child(4)) { animation-delay: 210ms; }
+    .aisle :global(.door:nth-child(5)) { animation-delay: 280ms; }
+    .aisle :global(.door:nth-child(6)) { animation-delay: 350ms; }
+  }
+
+  @keyframes door-in {
+    from {
+      clip-path: inset(0 0 100% 0 round 8px);
+      translate: 0 2rem;
+    }
+
+    to {
+      clip-path: inset(-3rem -3rem -3rem -3rem round 8px);
+      translate: 0 0;
+    }
   }
 
   .who legend {
@@ -316,28 +365,36 @@ const strip = [
     color: var(--moss);
   }
 
-  /* Stalltafel */
+  /* Stalltafel: the newest notice is pinned large, the rest hang beside it */
   .board {
     display: grid;
-    grid-template-columns: minmax(14rem, 1fr) 2.6fr;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 4rem);
     padding: clamp(1.5rem, 4vw, 3.5rem);
+    --note-thumb: 8rem;
   }
 
-  .board-head h2 {
-    margin-bottom: 0.75rem;
+  .board > :global(*) {
+    margin-top: 0;
+  }
+
+  .board-head {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
   }
 
   .board-head p {
     color: var(--ink-2);
-    max-width: 22ch;
   }
 
   .board-all {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 1.5rem;
+    margin-left: auto;
     font: 700 1.1rem/1 var(--font-sign);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -346,9 +403,78 @@ const strip = [
     padding-bottom: 0.2rem;
   }
 
-  .board-all :global(svg) {
+  .board-all :global(svg),
+  .board-lead-go :global(svg) {
     width: 1rem;
     height: 1rem;
+  }
+
+  .board-lead {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .board-lead-photo {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--enamel-2);
+    margin-bottom: 0.75rem;
+  }
+
+  .board-lead-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .board-lead:hover .board-lead-photo img {
+    transform: scale(1.03);
+  }
+
+  .board-lead-meta {
+    font: 600 1rem/1.2 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+
+  .board-lead-meta time {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .board-lead strong {
+    font: 800 clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem)/0.98 var(--font-sign);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .board-lead-teaser {
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .board-lead-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-self: start;
+    margin-top: 0.5rem;
+    font: 700 1.05rem/1 var(--font-sign);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.15rem;
+    transition: gap 0.3s var(--ease-out);
+  }
+
+  .board-lead:hover .board-lead-go {
+    gap: 0.75rem;
   }
 
   /* Der Hof */
@@ -381,36 +507,29 @@ const strip = [
     margin-bottom: 0.25rem;
   }
 
+  /* Figures stand straight on the door green, ruled in zinc */
   .tally {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0;
-    padding: 0.5rem 1.5rem;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    border-top: 2px solid var(--zinc);
   }
 
   .tally div {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--plate-rule);
-  }
-
-  .tally div:nth-child(odd) {
-    padding-right: 1rem;
-  }
-
-  .tally div:nth-last-child(-n + 2) {
-    border-bottom: 0;
+    padding: 1.1rem 0 1rem;
+    border-bottom: 1px solid var(--rule-on-door);
   }
 
   .tally dt {
-    font: 600 0.85rem/1.2 var(--font-sign);
+    font: 600 0.9rem/1.2 var(--font-sign);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--ink-2);
+    color: var(--moss);
   }
 
   .tally dd {
-    margin: 0.2rem 0 0;
-    font: 800 clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem)/1 var(--font-sign);
+    margin: 0.25rem 0 0;
+    font: 800 clamp(2.2rem, 1.6rem + 1.8vw, 3.25rem)/1 var(--font-sign);
   }
 
   /* Strip */
@@ -465,6 +584,23 @@ const strip = [
     margin-top: 3rem;
   }
 
+  /* Formats alternate so the strip reads as a wall of snapshots, not a film reel */
+  .strip li:nth-child(3n + 2) {
+    width: min(62vw, 20rem);
+  }
+
+  .strip li:nth-child(3n + 2) img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .strip li:nth-child(3n) {
+    width: min(82vw, 30rem);
+  }
+
+  .strip li:nth-child(3n) img {
+    aspect-ratio: 5 / 4;
+  }
+
   .strip img {
     width: 100%;
     aspect-ratio: 4 / 5;
@@ -513,32 +649,6 @@ const strip = [
     letter-spacing: 0.06em;
   }
 
-
-  @media (max-width: 1199px) {
-    .board {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .board-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.5rem 1.5rem;
-    }
-
-    .board-head h2 {
-      margin-bottom: 0;
-    }
-
-    .board-head p {
-      max-width: none;
-    }
-
-    .board-all {
-      margin-top: 0;
-      margin-left: auto;
-    }
-  }
 
   @media (max-width: 900px) {
     .board,
@@ -619,7 +729,11 @@ const strip = [
     }
 
     .tally dd {
-      font-size: 1.8rem;
+      font-size: 2rem;
+    }
+
+    .aisle-side {
+      max-width: none;
     }
   }
 </style>
