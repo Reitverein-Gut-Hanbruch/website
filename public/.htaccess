@@ -1,3 +1,0 @@
-# Apache (IONOS): custom error page and permanent redirect for the dropped members area
-ErrorDocument 404 /404.html
-Redirect 301 /mitglieder /verein

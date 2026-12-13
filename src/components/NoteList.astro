@@ -46,7 +46,7 @@ const { notes } = Astro.props;
 
   .notes a {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    grid-template-columns: var(--note-thumb, 11rem) minmax(0, 1fr) auto;
     align-items: center;
     gap: 1.5rem;
     padding: 1rem 0.25rem;
