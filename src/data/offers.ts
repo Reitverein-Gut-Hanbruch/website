@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import { url } from "../lib/url";
+import { preisKurz } from "./preise";
 import haflinger from "../assets/photos/haflinger.jpg";
 import ferienkurse from "../assets/photos/ferienkurse.jpg";
 import voltigieren from "../assets/photos/voltigieren.jpg";
@@ -67,7 +68,7 @@ export const offers: Offer[] = [
     facts: [
       ["Für", "Einstieg bis Turnier"],
       ["Training", "zwei Gruppen"],
-      ["Kosten", "54 € im Monat"],
+      ["Kosten", `${preisKurz("monthly.voltigieren")} im Monat`],
     ],
   },
   {
@@ -80,7 +81,7 @@ export const offers: Offer[] = [
     facts: [
       ["Für", "Einstieg bis Turnier"],
       ["Wie", "Longe, Gruppe, Einzel"],
-      ["Kosten", "ab 235 € je 10er-Karte"],
+      ["Kosten", `ab ${preisKurz("cards.GRUP10A", "cards.GRUP10B")} je 10er-Karte`],
     ],
   },
   {

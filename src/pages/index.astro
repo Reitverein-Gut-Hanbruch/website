@@ -5,8 +5,10 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Door from "../components/Door.astro";
 import NoteList from "../components/NoteList.astro";
+import PreisAb from "../components/PreisAb.astro";
 import Icon from "../components/Icon.astro";
 import { offers, whoOptions } from "../data/offers";
+import { preisKurz } from "../data/preise";
 import { club, downloads } from "../data/site";
 import { formatDate, isoDate } from "../lib/format";
 
@@ -129,10 +131,10 @@ const strip = [
         <h2 id="join-title">Mitglied werden</h2>
         <p>Den Mitgliedern steht die Reitanlage für den Pferdesport zur Verfügung. Für den Unterricht auf unseren Schulpferden ist die Mitgliedschaft aus Versicherungsgründen Voraussetzung.</p>
         <dl class="facts">
-          <dt>Erwachsene</dt><dd>130 € im Jahr</dd>
-          <dt>Jugendliche</dt><dd>70 € im Jahr</dd>
-          <dt>Familie</dt><dd>195 € im Jahr</dd>
-          <dt>Probe</dt><dd>3 Monate ab 17,50 €</dd>
+          <dt>Erwachsene</dt><dd>{preisKurz("membership.A")} im Jahr<PreisAb id="membership.A" /></dd>
+          <dt>Jugendliche</dt><dd>{preisKurz("membership.B")} im Jahr<PreisAb id="membership.B" /></dd>
+          <dt>Familie</dt><dd>{preisKurz("membership.family")} im Jahr<PreisAb id="membership.family" /></dd>
+          <dt>Probe</dt><dd>3 Monate ab {preisKurz("membership.A.trial", "membership.B.trial")}</dd>
         </dl>
         <div class="join-actions">
           <a class="act" href={downloads.antrag} download>Mitgliedsantrag <Icon name="download" /></a>
