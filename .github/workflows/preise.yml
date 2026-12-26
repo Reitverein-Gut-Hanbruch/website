@@ -1,0 +1,61 @@
+name: Preise prüfen
+
+# Holt geänderte Preise aus der Vereins-App: vergleicht alle 15 Minuten und
+# veröffentlicht die Seite neu, wenn sich etwas unterscheidet. Aus, solange die
+# Actions-Variable PREISE_URL fehlt. Eigener Workflow, weil GitHub zeitgesteuerte
+# Workflows nach 60 Tagen ohne Aktivität abschaltet; deploy.yml darf das nicht treffen.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  vergleichen:
+    if: vars.PREISE_URL != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+      actions: write # nur für "Aktiv bleiben"
+    outputs:
+      neu: ${{ steps.vergleich.outputs.neu == 'true' && steps.versucht.outputs.cache-hit != 'true' }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PREISE_URL: ${{ vars.PREISE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aktiv bleiben
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/preise.yml/enable"
+
+      - name: Vergleichen
+        id: vergleich
+        run: |
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .html_url)
+          read -r result sum <<< "$(.github/preise-vergleichen.sh "$PREISE_URL" "${site%/}/preise.json")"
+          echo "$result"
+          if [ "$result" = neu ]; then
+            echo "$sum" > .preise-versucht
+            echo "neu=true" >> "$GITHUB_OUTPUT"
+            echo "key=preise-$sum-$(date -u +%F)-$((10#$(date -u +%H) / 6))" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Schlägt der Build fehl, etwa weil ein Preis fehlt, versucht es der Workflow erst nach sechs Stunden wieder.
+      - name: Schon versucht?
+        id: versucht
+        if: steps.vergleich.outputs.neu == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .preise-versucht
+          key: ${{ steps.vergleich.outputs.key }}
+
+  veroeffentlichen:
+    needs: vergleichen
+    if: needs.vergleichen.outputs.neu == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

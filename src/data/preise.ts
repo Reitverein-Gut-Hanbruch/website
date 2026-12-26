@@ -1,8 +1,8 @@
 import stored from "./preise.json";
 
 /**
- * Preise in Cent. Die Vereins-App kennt die aktuellen (PREISE_URL, im Workflow gesetzt) und startet
- * einen neuen Build, wenn sich einer ändert. Antwortet sie nicht oder fehlt ein Preis, bricht der Build
+ * Preise in Cent. Die Vereins-App kennt die aktuellen (PREISE_URL, im Workflow gesetzt); der Workflow
+ * „Preise prüfen“ baut die Seite neu, wenn sich einer ändert. Antwortet sie nicht oder fehlt ein Preis, bricht der Build
  * ab und die bisherige Seite bleibt online. Ohne PREISE_URL gelten die Preise aus preise.json.
  */
 const source = process.env.PREISE_URL;
@@ -23,6 +23,8 @@ async function load(url: string): Promise<Record<string, Price>> {
 const prices: Record<string, Price> = source
   ? await load(source)
   : Object.fromEntries(Object.entries(stored).map(([id, cents]) => [id, { cents, next: null }]));
+
+export const alle = Object.entries(prices).map(([id, { cents, next }]) => ({ id, cents, next }));
 
 const amount = (id: string) => {
   if (!prices[id]) throw new Error(`Diesen Preis gibt es nicht: ${id}`);
