@@ -37,6 +37,8 @@ jobs:
           # e.g. https://reitverein-gut-hanbruch.github.io + /website, or a custom domain with an empty path
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          # Address of the club app's price list; unset: the prices in src/data/preise.json
+          PREISE_URL: ${{ vars.PREISE_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

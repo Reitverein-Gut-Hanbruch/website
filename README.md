@@ -41,9 +41,16 @@ Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und ve
 |---|---|
 | Adresse, Telefon, E-Mail, IBAN, Reitbuch-Link | `src/data/site.ts` |
 | Angebote auf der Startseite (Boxentüren) | `src/data/offers.ts` |
-| Preise Unterricht / Pension / Mitgliedschaft | `src/pages/unterricht.astro`, `pension.astro`, `verein.astro` |
+| Mitgliedsbeiträge, 10er-Karten, Voltigieren | aus der Vereins-App, siehe unten |
+| Preise für Ponyclub, Kurse und Pension | `src/pages/unterricht.astro`, `pension.astro`, `src/data/offers.ts` |
 | PDFs (Satzung, Antrag, Elterninfo) | `public/downloads/` |
 | Fotos | `src/assets/photos/` |
 | Farben und Schriften | `src/styles/global.css` |
+
+## Preise aus der Vereins-App
+
+Mitgliedsbeiträge, 10er-Karten und Voltigieren pflegt das Büro in der App. Ändert sich dort ein Preis, startet die App den Workflow, und die Seite ist nach etwa 10 Minuten aktuell. Der Build liest die Preise unter der Adresse aus der Actions-Variable `PREISE_URL`. Antwortet die App nicht oder fehlt ein Preis, bricht der Build ab und die bisherige Seite bleibt online.
+
+Ohne `PREISE_URL`, also auch beim Entwickeln, gelten die Preise in `src/data/preise.json`. Bis die App online ist, werden sie dort geändert.
 
 Schriften sind lokal eingebunden (keine Google-Fonts-Abfrage), es gibt keine Tracker oder Cookies.
