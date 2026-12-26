@@ -49,7 +49,7 @@ Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und ve
 
 ## Preise aus der Vereins-App
 
-Mitgliedsbeiträge, 10er-Karten und Voltigieren pflegt das Büro in der App. Ändert sich dort ein Preis, startet die App den Workflow, und die Seite ist nach etwa 10 Minuten aktuell. Der Build liest die Preise unter der Adresse aus der Actions-Variable `PREISE_URL`. Antwortet die App nicht oder fehlt ein Preis, bricht der Build ab und die bisherige Seite bleibt online.
+Mitgliedsbeiträge, 10er-Karten und Voltigieren pflegt das Büro in der App. Ändert sich dort ein Preis, startet die App den Workflow, und die Seite ist nach etwa 10 Minuten aktuell. Steht schon ein neuer Preis mit Datum fest, zeigt die Seite beide („ab 1.7.2027: 140,00 €“); ab diesem Tag nur noch den neuen. Der Build liest die Preise unter der Adresse aus der Actions-Variable `PREISE_URL`. Antwortet die App nicht oder fehlt ein Preis, bricht der Build ab und die bisherige Seite bleibt online.
 
 Ohne `PREISE_URL`, also auch beim Entwickeln, gelten die Preise in `src/data/preise.json`. Bis die App online ist, werden sie dort geändert.
 

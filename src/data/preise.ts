@@ -7,25 +7,41 @@ import stored from "./preise.json";
  */
 const source = process.env.PREISE_URL;
 
-async function load(url: string): Promise<Record<string, number>> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-  if (!response.ok) throw new Error(`Preise nicht geladen: ${url} antwortet mit ${response.status}`);
-  const { prices } = (await response.json()) as { prices: { id: string; cents: number }[] };
-  return Object.fromEntries(prices.map((p) => [p.id, p.cents]));
+interface Price {
+  cents: number;
+  /** Der nächste Preis und sein erster Tag, wenn er schon feststeht */
+  next: { from: string; cents: number } | null;
 }
 
-const cents: Record<string, number> = source ? await load(source) : stored;
+async function load(url: string): Promise<Record<string, Price>> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+  if (!response.ok) throw new Error(`Preise nicht geladen: ${url} antwortet mit ${response.status}`);
+  const { prices } = (await response.json()) as { prices: ({ id: string } & Price)[] };
+  return Object.fromEntries(prices.map((p) => [p.id, p]));
+}
+
+const prices: Record<string, Price> = source
+  ? await load(source)
+  : Object.fromEntries(Object.entries(stored).map(([id, cents]) => [id, { cents, next: null }]));
 
 const amount = (id: string) => {
-  if (cents[id] === undefined) throw new Error(`Diesen Preis gibt es nicht: ${id}`);
-  return cents[id];
+  if (!prices[id]) throw new Error(`Diesen Preis gibt es nicht: ${id}`);
+  return prices[id].cents;
 };
 
+const euro = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
+
 /** "130,00 €" */
-export const preis = (id: string) => `${(amount(id) / 100).toFixed(2).replace(".", ",")} €`;
+export const preis = (id: string) => euro(amount(id));
+
+/** Der nächste Preis, solange er noch nicht gilt; ab dem Tag selbst liefert die App nur noch den neuen */
+export const kuenftig = (id: string) => {
+  const next = prices[id]?.next;
+  return next ? { ab: next.from.split("-").reverse().map(Number).join("."), preis: euro(next.cents) } : null;
+};
 
 /** "130,00 €", oder "–", wenn es diesen Preis nicht gibt */
-export const preisOderStrich = (id: string) => (cents[id] === undefined ? "–" : preis(id));
+export const preisOderStrich = (id: string) => (prices[id] ? preis(id) : "–");
 
 /** Der niedrigste dieser Preise, kurz: "130 €", "17,50 €" */
 export const preisKurz = (...ids: string[]) => {

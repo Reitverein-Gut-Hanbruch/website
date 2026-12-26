@@ -2,6 +2,7 @@
 import { url } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import PreisAb from "../components/PreisAb.astro";
 import Icon from "../components/Icon.astro";
 import { preis, preisOderStrich } from "../data/preise";
 import { club, downloads } from "../data/site";
@@ -79,9 +80,9 @@ import gutshof from "../assets/photos/gutshof-weiher.jpg";
             <tr><th scope="col">Vereinsmitgliedschaft</th><th scope="col" class="num">A</th><th scope="col" class="num">B</th><th scope="col" class="num">C</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Jahresmitgliedschaft</th><td class="num" data-label="A">{preis("membership.A")}</td><td class="num" data-label="B">{preis("membership.B")}</td><td class="num" data-label="C">{preis("membership.C")}</td></tr>
-            <tr><th scope="row">3-monatige Probemitgliedschaft</th><td class="num" data-label="A">{preisOderStrich("membership.A.trial")}</td><td class="num" data-label="B">{preisOderStrich("membership.B.trial")}</td><td class="num" data-label="C">{preisOderStrich("membership.C.trial")}</td></tr>
-            <tr><th scope="row">Familienmitgliedschaft</th><td class="num" colspan="3">{preis("membership.family")}</td></tr>
+            <tr><th scope="row">Jahresmitgliedschaft</th><td class="num" data-label="A">{preis("membership.A")}<PreisAb id="membership.A" /></td><td class="num" data-label="B">{preis("membership.B")}<PreisAb id="membership.B" /></td><td class="num" data-label="C">{preis("membership.C")}<PreisAb id="membership.C" /></td></tr>
+            <tr><th scope="row">3-monatige Probemitgliedschaft</th><td class="num" data-label="A">{preisOderStrich("membership.A.trial")}<PreisAb id="membership.A.trial" /></td><td class="num" data-label="B">{preisOderStrich("membership.B.trial")}<PreisAb id="membership.B.trial" /></td><td class="num" data-label="C">{preisOderStrich("membership.C.trial")}<PreisAb id="membership.C.trial" /></td></tr>
+            <tr><th scope="row">Familienmitgliedschaft</th><td class="num" colspan="3">{preis("membership.family")}<PreisAb id="membership.family" /></td></tr>
           </tbody>
         </table>
         <p class="fineprint">

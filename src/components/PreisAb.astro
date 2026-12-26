@@ -1,0 +1,10 @@
+---
+/** Steht hinter einem Preis, wenn schon ein neuer mit Datum feststeht: "ab 1.7.2027: 140,00 €". Sonst nichts. */
+import { kuenftig } from "../data/preise";
+
+interface Props {
+  id: string;
+}
+const next = kuenftig(Astro.props.id);
+---
+{next && <span class="price-next"><span class="nowrap">ab {next.ab}:</span>{" "}<span class="nowrap">{next.preis}</span></span>}

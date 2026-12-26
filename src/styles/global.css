@@ -332,6 +332,23 @@ a.tag:hover {
   font-weight: 600;
 }
 
+/* Ein neuer Preis, der erst ab einem Tag gilt */
+.price-next {
+  white-space: normal;
+  display: block;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.price-next .nowrap {
+  white-space: nowrap;
+}
+
+.prices:has(.price-next) td.num {
+  padding-left: 0.5rem;
+}
+
 .prices tr.group th {
   font: 800 1.2rem/1 var(--font-sign);
   text-transform: uppercase;
