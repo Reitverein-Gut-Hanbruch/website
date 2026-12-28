@@ -71,7 +71,7 @@ const strip = [
         {lead && (
           <a class="board-lead" href={url(`/archiv/${lead.id}`)}>
             {lead.data.cover && (
-              <span class="board-lead-photo">
+              <span class="board-lead-photo" class:list={[{ "is-portrait": lead.data.cover.height > lead.data.cover.width }]}>
                 <Image src={lead.data.cover} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1200px) 38vw, 90vw" />
               </span>
             )}
@@ -434,6 +434,22 @@ const strip = [
     transition: transform 0.9s var(--ease-out);
   }
 
+  /* Portrait covers (e.g. flyers) keep their own shape instead of being cropped to 3:2 */
+  .board-lead-photo.is-portrait {
+    aspect-ratio: auto;
+    width: fit-content;
+    max-width: 100%;
+    background: none;
+  }
+
+  .board-lead-photo.is-portrait img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(85vh, 56rem);
+    object-fit: contain;
+  }
+
   .board-lead:hover .board-lead-photo img {
     transform: scale(1.03);
   }
@@ -669,6 +685,10 @@ const strip = [
   }
 
   @media (max-width: 759px) {
+    .board-lead-photo.is-portrait img {
+      max-height: 70vh;
+    }
+
     .aisle {
       display: flex;
       overflow-x: auto;
