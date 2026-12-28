@@ -15,7 +15,7 @@ const { notes } = Astro.props;
   {notes.map((n) => (
     <li>
       <a href={url(`/archiv/${n.id}`)}>
-        <span class="note-thumb">
+        <span class="note-thumb" class:list={[{ "is-portrait": n.data.cover && n.data.cover.height > n.data.cover.width }]}>
           {n.data.cover ? (
             <Image src={n.data.cover} alt="" widths={[240, 480]} sizes="(min-width: 760px) 11rem, 6rem" />
           ) : (
@@ -71,6 +71,11 @@ const { notes } = Astro.props;
     height: 100%;
     object-fit: cover;
     transition: transform 0.6s var(--ease-out);
+  }
+
+  /* Portrait covers: show the top of the flyer (title) in the 3:2 thumbnail */
+  .note-thumb.is-portrait img {
+    object-position: top;
   }
 
   .note-thumb {
